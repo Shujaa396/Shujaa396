@@ -91,7 +91,7 @@
 
 ## 📄 My Resume / Portfolio
 
-[![View Resume](https://img.shields.io/badge/📄%20View%20My%20Resume-blue?style=for-the-badge&logo=google-drive)](https://drive.google.com/file/d/1A1T4GiF1J-M-e5eNEXZIa2lW04sPIg7o/view?usp=sharing)
+[![View Resume]([https://img.shields.io/badge/📄%20View%20My%20Resume-blue?style=for-the-badge&logo=google-drive)](https://drive.google.com/file/d/1A1T4GiF1J-M-e5eNEXZIa2lW04sPIg7o/view?usp=sharing](https://drive.google.com/file/d/1yoFIe-uRtHQb45SoruQFPoPTxw9AjQPE/view?usp=sharing))
 
 
 ## 🚀 Live Demo:
