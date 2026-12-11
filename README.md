@@ -78,7 +78,12 @@
 
 ## 🎨 Design & UI Tools
 ![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
-![Canva](https://img.shields.io/badge/Canva-00C4CC?style=for-the-badge&logo=canva&logoColor=white)## 📄 My Resume / Portfolio:
+![Canva](https://img.shields.io/badge/Canva-00C4CC?style=for-the-badge&logo=canva&logoColor=white)
+
+---
+
+## 📄 My Resume / Portfolio
+
 [![View Resume](https://img.shields.io/badge/📄%20View%20My%20Resume-blue?style=for-the-badge&logo=google-drive)](https://drive.google.com/file/d/1A1T4GiF1J-M-e5eNEXZIa2lW04sPIg7o/view?usp=sharing)
 
 
