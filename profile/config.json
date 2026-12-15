@@ -4,12 +4,12 @@
   "fullName": "Syed Shujaa Hussain",
   "role": "Full-stack developer building modern web products",
   "location": "Pakistan",
-  "avatarUrl": "https://avatars.githubusercontent.com/u/177757788?v=4",
+  "avatarUrl": "https://github.com/Shujaa396.png",
   "email": "web.shujaa10@gmail.com",
   "portfolio": "https://shujaa-portfolio.vercel.app/",
   "github": "https://github.com/Shujaa396",
   "linkedin": "https://linkedin.com/in/syed-shujaa-hussain-69113b289",
-  "instagram": "https://instagram.com/s_shujaa_",
+  "instagram": "",
   "about": [
     "Building full-stack web applications and polished product experiences",
     "Exploring backend systems, APIs, databases and automation",
@@ -17,15 +17,19 @@
     "Growing through practical projects and continuous learning"
   ],
   "stack": [
-    "React",
+    "HTML5",
+    "CSS3",
     "JavaScript",
     "TypeScript",
+    "React",
     "Node.js",
-    "FastAPI",
     "Python",
+    "FastAPI",
+    "C++",
+    "Java",
     "Firebase",
-    "PostgreSQL",
     "MongoDB",
+    "PostgreSQL",
     "SQL",
     "REST APIs",
     "Tailwind CSS",
@@ -66,17 +70,6 @@
         "React",
         "Vite",
         "Firebase"
-      ]
-    },
-    {
-      "name": "Nova",
-      "repo": "nova",
-      "description": "A modern product project from my development workspace.",
-      "language": "TypeScript",
-      "tags": [
-        "Product",
-        "Frontend",
-        "Development"
       ]
     }
   ],
