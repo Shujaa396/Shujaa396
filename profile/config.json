@@ -1,0 +1,107 @@
+{
+  "username": "Shujaa396",
+  "name": "Shujaa",
+  "fullName": "Syed Shujaa Hussain",
+  "role": "Full-stack developer building modern web products",
+  "location": "Pakistan",
+  "avatarUrl": "https://avatars.githubusercontent.com/u/177757788?v=4",
+  "email": "web.shujaa10@gmail.com",
+  "portfolio": "https://shujaa-portfolio.vercel.app/",
+  "github": "https://github.com/Shujaa396",
+  "linkedin": "https://linkedin.com/in/syed-shujaa-hussain-69113b289",
+  "instagram": "https://instagram.com/s_shujaa_",
+  "about": [
+    "Building full-stack web applications and polished product experiences",
+    "Exploring backend systems, APIs, databases and automation",
+    "Shipped InventoryHub and a React/Vite developer portfolio",
+    "Growing through practical projects and continuous learning"
+  ],
+  "stack": [
+    "React",
+    "JavaScript",
+    "TypeScript",
+    "Node.js",
+    "FastAPI",
+    "Python",
+    "Firebase",
+    "PostgreSQL",
+    "MongoDB",
+    "SQL",
+    "REST APIs",
+    "Tailwind CSS",
+    "Git",
+    "GitHub",
+    "Vercel",
+    "Figma"
+  ],
+  "projects": [
+    {
+      "name": "Inventory Management System",
+      "repo": "inventory-management-system",
+      "description": "Inventory management application with persistent data and authentication.",
+      "language": "TypeScript",
+      "tags": [
+        "React",
+        "Supabase",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "name": "Nexus Business Platform",
+      "repo": "nexus-business-platform",
+      "description": "A business platform project focused on practical full-stack workflows.",
+      "language": "TypeScript",
+      "tags": [
+        "Full-stack",
+        "Web app",
+        "APIs"
+      ]
+    },
+    {
+      "name": "Shujaa Portfolio",
+      "repo": "shujaa-portfolio",
+      "description": "Personal portfolio showcasing services, projects and live demos.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "Vite",
+        "Firebase"
+      ]
+    },
+    {
+      "name": "Nova",
+      "repo": "nova",
+      "description": "A modern product project from my development workspace.",
+      "language": "TypeScript",
+      "tags": [
+        "Product",
+        "Frontend",
+        "Development"
+      ]
+    }
+  ],
+  "colors": {
+    "light": {
+      "bg": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "empty": "#F1E2DD",
+      "low": "#F7C6BF",
+      "mid": "#F08A80",
+      "high": "#E1141A",
+      "max": "#9A0B10"
+    },
+    "dark": {
+      "bg": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "empty": "#24100F",
+      "low": "#5A0D12",
+      "mid": "#9A1218",
+      "high": "#E1141A",
+      "max": "#FF5A5E"
+    }
+  }
+}
