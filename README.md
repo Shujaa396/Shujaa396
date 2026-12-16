@@ -1,117 +1,73 @@
-![MasterHead](https://user-images.githubusercontent.com/90236635/232446433-d5540fa2-fe28-4bb8-b929-cdb51fe61336.gif)
-<h1 align="center">👋 Hey there, fellow code adventurer!🚀 I'm  Syed Shujaa Hussain😎 </h1>
+<!-- Profile README for Syed Shujaa Hussain -->
 
-<h3 align="center">🚀 Welcome to my quirky corner of the coding universe! 🌌 I'm just a curious human with a passion for turning caffeine into code and pixels into magic.🔥</h3>
-<img align="right" src="https://github.com/rajaprerak/rajaprerak/blob/master/developer.gif" alt="Coder GIF" width="420" height="330">
-<p align="left"> <a href="https://www.linkedin.com/in/syed-shujaa-hussain-69113b289/" target="blank"><img src="https://img.shields.io/twitter/follow/SYED SHUJAA?logo=twitter&style=for-the-badge" alt="SYED SHUJAA" /></a> </p>
-
-- 🌱 I’m currently learning **HTML , JavaScript , CSS**
-
-- 💬 Ask me about **Responsive Design, HTML, CSS, JavaScript, Front-End Development, Animations, UI/UX, Mobile-First Design**
-
-- 📫 How to reach me **web.shujaa10@gmail.com**
-
-## 🌐 Socials:
-<p align="left">
-<a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="LinkedIn" height="30" width="40" /></a>
-<a href="https://fb.com/syed shujaa hussain" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/facebook.svg" alt="Facebook" height="30" width="40" /></a>
-<a href="https://instagram.com/s_shujaa_" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="Instagram" height="30" width="40" /></a>
-<a href="https://scholar.google.com/citations?hl=en&user=eMIbTeUAAAAJ" target="blank"><img align="center" src="https://img.shields.io/badge/Google%20Scholar-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar" height="30" /></a>
-<a href="https://shujaa-portfolio.vercel.app/" target="blank"><img align="center" src="https://img.shields.io/badge/Portfolio-Visit-0A66C2?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" height="30" /></a>
-</p>
-
-# 💻 Tech Stack:
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:164E63,100:0EA5A4&height=190&section=header&text=Syed%20Shujaa%20Hussain&fontSize=38&fontColor=FFFFFF&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20Building%20useful%20things%20for%20the%20web&descAlignY=60&descSize=15" width="100%" alt="Profile banner" />
+  <br/>
+  <a href="https://shujaa-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-Visit-0F766E?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
+  <a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="mailto:web.shujaa10@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+  <br/><br/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1100&color=0D9488&center=true&vCenter=true&width=650&lines=Frontend+%2B+Backend+Development;React+%7C+Node.js+%7C+Firebase;Turning+ideas+into+working+products" alt="Typing introduction"/>
+</div>
 
 ---
 
-## 🧠 Programming Languages
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+## 👨‍💻 About Me
 
-![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+I'm a developer interested in building clean, responsive interfaces and practical full-stack applications. I enjoy learning by building, solving problems, and turning ideas into real projects.
 
----
+- 🌐 Portfolio: [shujaa-portfolio.vercel.app](https://shujaa-portfolio.vercel.app/)
+- 💬 Interested in frontend, backend, APIs, databases, and web application development.
+- 📍 Based in Pakistan
+- 📫 Reach me at **web.shujaa10@gmail.com**
 
-## 🌐 Frontend Development
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+## 🧰 Tech Stack
 
----
+<div align="center">
 
-## ⚙️ Backend Development
-![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![EJS](https://img.shields.io/badge/EJS-8BC500?style=for-the-badge&logo=ejs&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+**Languages**
 
----
+<img src="https://skillicons.dev/icons?i=cpp,java,js,python,html,css" alt="C++, Java, JavaScript, Python, HTML and CSS"/>
 
-## 🗄️ Databases
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+**Frontend**
 
----
+<img src="https://skillicons.dev/icons?i=react,tailwind,vite" alt="React, Tailwind CSS and Vite"/>
 
-## 🔐 Authentication & APIs
-![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)
-![bcrypt](https://img.shields.io/badge/bcrypt-4B8BBE?style=for-the-badge)
-![REST API](https://img.shields.io/badge/REST%20API-02569B?style=for-the-badge)
+**Backend & Databases**
 
----
+<img src="https://skillicons.dev/icons?i=nodejs,express,fastapi,firebase,mongodb,mysql,postgres" alt="Node.js, Express, FastAPI, Firebase, MongoDB, MySQL and PostgreSQL"/>
 
-## 🧪 Data & Backend Libraries
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-FF5733?style=for-the-badge&logo=sqlalchemy&logoColor=white)
-![Pydantic](https://img.shields.io/badge/Pydantic-0064a5?style=for-the-badge&logoColor=white)
+**Tools**
 
----
+<img src="https://skillicons.dev/icons?i=git,github,vscode,postman,figma,vercel" alt="Git, GitHub, VS Code, Postman, Figma and Vercel"/>
 
-## 🛠️ Tools & Platforms
-![Git](https://img.shields.io/badge/Git-fc6d26?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-121011?style=for-the-badge&logo=github&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![XAMPP](https://img.shields.io/badge/XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white)
+</div>
 
----
+## 🚀 Selected Projects
 
-## 🎨 Design & UI Tools
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
-![Canva](https://img.shields.io/badge/Canva-00C4CC?style=for-the-badge&logo=canva&logoColor=white)
+| Project | Description |
+|---|---|
+| [SiteSense AI](https://github.com/Shujaa396/sitesense-ai) | AI-powered website auditing project. |
+| [Portfolio](https://shujaa-portfolio.vercel.app/) | Personal portfolio showcasing my work and skills. |
+| [Inventory Management System](https://github.com/Shujaa396/inventory-management-system) | Inventory management project. |
+| [Nexus Business Platform](https://github.com/Shujaa396/nexus-business-platform) | Business platform project. |
 
----
+## 📊 GitHub Overview
 
-## 📄 My Resume / Portfolio
+<div align="center">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Shujaa396&show_icons=true&hide_border=true&rank_icon=github&theme=tokyonight" alt="GitHub stats"/>
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Shujaa396&layout=compact&hide_border=true&theme=tokyonight" alt="Most used languages"/>
+  <br/>
+  <img src="https://streak-stats.demolab.com?user=Shujaa396&theme=tokyonight&hide_border=true" alt="GitHub contribution streak"/>
+</div>
 
-[![View Resume]([https://img.shields.io/badge/📄%20View%20My%20Resume-blue?style=for-the-badge&logo=google-drive)](https://drive.google.com/file/d/1A1T4GiF1J-M-e5eNEXZIa2lW04sPIg7o/view?usp=sharing](https://drive.google.com/file/d/1yoFIe-uRtHQb45SoruQFPoPTxw9AjQPE/view?usp=sharing))
+## 🤝 Let's Connect
 
-
-## 🚀 Live Demo:
-[![Live Demo](https://img.shields.io/badge/LIVE-DEMO-brightgreen?style=for-the-badge&logo=vercel)](https://shujaa-portfolio.vercel.app/)
-
-
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=Shujaa396&theme=radical&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://github-readme-streak-stats.herokuapp.com/?user=Shujaa396&theme=radical&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=Shujaa396&theme=radical&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
-
-🏆 GitHub Trophies  
-![](https://github-profile-trophy.vercel.app/?username=Shujaa396&theme=radical&no-frame=false&no-bg=false&margin-w=4)
-
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
-
-
-
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=Shujaa396&limit=5&theme=radical&combine_all_yearly_contributions=true)
-
-[![](https://visitcount.itsvg.in/api?id=Shujaa396&icon=0&color=0)](https://visitcount.itsvg.in) 
+<div align="center">
+  <a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289">LinkedIn</a> ·
+  <a href="https://instagram.com/s_shujaa_">Instagram</a> ·
+  <a href="https://scholar.google.com/citations?hl=en&user=eMIbTeUAAAAJ">Google Scholar</a> ·
+  <a href="https://shujaa-portfolio.vercel.app/">Portfolio</a>
+  <br/><br/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:164E63,100:0EA5A4&height=100&section=footer" width="100%" alt="Footer banner"/>
+</div>
