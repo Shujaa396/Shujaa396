@@ -120,7 +120,7 @@ I build responsive frontends, practical backend systems, and full-stack applicat
 
 <br/><br/>
 
-<img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=Shujaa396&bg_color=071827&color=E0F7FF&line=22D3EE&point=8B5CF6&area=true&hide_border=true&custom_title=Contribution%20Activity" alt="GitHub activity graph"/>
+![GitHub activity graph](https://github-readme-activity-graph.vercel.app/graph?username=Shujaa396&bg_color=071827&color=E0F7FF&line=22D3EE&point=8B5CF6&area=true&hide_border=true&custom_title=Contribution%20Activity)
 
 </div>
 
@@ -128,7 +128,7 @@ I build responsive frontends, practical backend systems, and full-stack applicat
 
 <div align="center">
 
-<img width="98%" src="https://github-profile-trophy.vercel.app/?username=Shujaa396&theme=algolia&no-frame=true&no-bg=true&margin-w=10&row=1&column=6" alt="GitHub profile trophies"/>
+![GitHub profile trophies](https://github-profile-trophy.vercel.app/?username=Shujaa396&theme=algolia&no-frame=true&no-bg=true&margin-w=10&row=1&column=6)
 
 </div>
 
