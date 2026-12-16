@@ -2,7 +2,9 @@
 
 <div align="center">
 
-<img width="100%" src="https://raw.githubusercontent.com/Shujaa396/Shujaa396/main/assets/glass-hero.svg" alt="Liquid glass developer hero"/>
+<img width="100%" src="https://raw.githubusercontent.com/Shujaa396/Shujaa396/main/assets/glass-hero.svg" alt="Cinematic holographic orbit developer interface"/> 
+
+<sub>◈ NEURAL INTERFACE: ONLINE &nbsp; / &nbsp; BUILD MODE: ACTIVE &nbsp; / &nbsp; LOCATION: EARTH</sub>
 
 <br/>
 
@@ -25,13 +27,13 @@
 
 ---
 
-## ◈ ABOUT ME
+## ◈ 01 / IDENTITY MATRIX
 
 <table>
 <tr>
 <td width="62%" valign="top">
 
-### Hello, I'm Shujaa.
+### `OPERATOR // SHUJAA HUSSAIN`
 
 I build responsive frontends, practical backend systems, and full-stack applications. I enjoy turning complex ideas into clean, useful digital experiences.
 
@@ -50,7 +52,7 @@ I build responsive frontends, practical backend systems, and full-stack applicat
 </tr>
 </table>
 
-## ◈ TECH STACK
+## ◈ 02 / TECHNOLOGY ARSENAL
 
 <table>
 <tr>
@@ -87,7 +89,7 @@ I build responsive frontends, practical backend systems, and full-stack applicat
 </tr>
 </table>
 
-## ◈ SELECTED PROJECTS
+## ◈ 03 / ACTIVE MISSIONS
 
 <div align="center">
 
@@ -96,14 +98,14 @@ I build responsive frontends, practical backend systems, and full-stack applicat
 
 </div>
 
-| Project | Description |
+| ◈ PROJECT NODE | MISSION DATA |
 |:--|:--|
 | [🌐 Portfolio](https://shujaa-portfolio.vercel.app/) | Personal portfolio and project showcase |
 | [🤖 SiteSense AI](https://github.com/Shujaa396/sitesense-ai) | AI-powered website auditing project |
 | [📦 Inventory Management](https://github.com/Shujaa396/inventory-management-system) | Inventory management application |
 | [🔗 Nexus](https://github.com/Shujaa396/nexus-business-platform) | Business platform project |
 
-## ◈ LIVE DEVELOPER TELEMETRY
+## ◈ 04 / LIVE SYSTEM TELEMETRY
 
 <div align="center">
 
@@ -120,7 +122,7 @@ I build responsive frontends, practical backend systems, and full-stack applicat
 
 </div>
 
-## ◈ ACHIEVEMENTS
+## ◈ 05 / ACHIEVEMENT ARCHIVE
 
 <div align="center">
 
@@ -130,7 +132,7 @@ I build responsive frontends, practical backend systems, and full-stack applicat
 
 <div align="center">
 
-<img width="100%" src="https://raw.githubusercontent.com/Shujaa396/Shujaa396/main/assets/glass-wave.svg" alt="Animated liquid glass wave"/>
+<img width="100%" src="https://raw.githubusercontent.com/Shujaa396/Shujaa396/main/assets/glass-wave.svg" alt="Animated holographic energy wave"/>
 
 ### LET'S CREATE WHAT'S NEXT.
 
