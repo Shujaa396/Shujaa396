@@ -79,18 +79,23 @@ I'm a full-stack developer focused on building responsive user interfaces, usefu
 ## 📈 GitHub Analytics
 
 <div align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=Shujaa396&show_icons=true&hide_border=true&bg_color=0D1117&title_color=2DD4BF&icon_color=38BDF8&text_color=C9D1D9&rank_icon=github" alt="GitHub statistics"/>
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Shujaa396&layout=donut-vertical&hide_border=true&bg_color=0D1117&title_color=2DD4BF&text_color=C9D1D9&langs_count=6" alt="Language distribution"/>
-  <br/><br/>
-  <img width="80%" src="https://streak-stats.demolab.com?user=Shujaa396&hide_border=true&background=0D1117&ring=2DD4BF&fire=F59E0B&currStreakLabel=2DD4BF&sideLabels=C9D1D9&dates=8B949E" alt="Contribution streak"/>
-  <br/><br/>
-  <img width="96%" src="https://github-readme-activity-graph.vercel.app/graph?username=Shujaa396&bg_color=0D1117&color=C9D1D9&line=2DD4BF&point=38BDF8&area=true&hide_border=true&custom_title=Contribution%20Activity" alt="GitHub contribution activity graph"/>
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Shujaa396&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&bg_color=0D1117&title_color=2DD4BF&icon_color=38BDF8&text_color=C9D1D9)
+
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Shujaa396&layout=compact&langs_count=8&hide_border=true&bg_color=0D1117&title_color=2DD4BF&text_color=C9D1D9)
+
+![Contribution Streak](https://streak-stats.demolab.com?user=Shujaa396&theme=dark&hide_border=true&background=0D1117&ring=2DD4BF&fire=F59E0B&currStreakLabel=2DD4BF&sideLabels=C9D1D9&dates=8B949E)
+
+![Contribution Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=Shujaa396&bg_color=0D1117&color=C9D1D9&line=2DD4BF&point=38BDF8&area=true&hide_border=true&custom_title=Contribution%20Activity)
+
 </div>
 
 ## 🏆 Achievements & Milestones
 
 <div align="center">
-  <img width="96%" src="https://github-profile-trophy.vercel.app/?username=Shujaa396&theme=onestar&no-frame=true&no-bg=true&margin-w=8&row=1&column=6" alt="GitHub profile trophies"/>
+
+![GitHub Trophies](https://github-profile-trophy.vercel.app/?username=Shujaa396&theme=onestar&no-frame=true&no-bg=true&margin-w=8&row=1&column=6)
+
 </div>
 
 ## 🤝 Find Me Around the Web
