@@ -2,27 +2,44 @@
 
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&height=8&color=0:22D3EE,50:0EA5E9,100:8B5CF6" alt="Cyan blue violet light strip"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&height=5&color=0:22D3EE,35:0EA5E9,70:6366F1,100:A78BFA" alt="Animated neon spectrum accent"/>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=venom&height=280&text=SHUJAA%20HUSSAIN&fontSize=62&fontColor=E0F7FF&fontAlignY=40&desc=FULL-STACK%20DEVELOPER%20%E2%80%A2%20DIGITAL%20CREATOR&descSize=16&descAlignY=62&color=0:020617,20:082F49,45:164E63,70:312E81,100:020617&stroke=67E8F9&strokeWidth=1" alt="Futuristic neon glass-inspired hero"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=venom&height=300&text=SHUJAA%20HUSSAIN&fontSize=66&fontColor=E0F7FF&fontAlignY=40&desc=FULL-STACK%20DEVELOPER%20%E2%80%A2%20DIGITAL%20CREATOR&descSize=16&descAlignY=62&color=0:020617,18:082F49,38:164E63,62:312E81,82:172554,100:020617&stroke=67E8F9&strokeWidth=1" alt="Neon futuristic developer hero"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2400&pause=750&color=67E8F9&center=true&vCenter=true&width=740&lines=%3E+Crafting+digital+experiences...;%3E+Engineering+full-stack+solutions...;%3E+Exploring+AI+and+automation...;%3E+Turning+concepts+into+reality." alt="Animated terminal-style intro"/>
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2200&pause=650&color=67E8F9&center=true&vCenter=true&width=760&lines=%3E+Building+digital+experiences+that+feel+alive...;%3E+Engineering+full-stack+systems...;%3E+Exploring+AI%2C+automation+%26+new ideas...;%3E+Turning+ambitious+ideas+into+reality." alt="Animated terminal introduction"/>
 
-<br/><br/>
+<br/>
 
-<a href="https://shujaa-portfolio.vercel.app/"><img src="https://img.shields.io/badge/PORTFOLIO-0B2538?style=for-the-badge&logo=vercel&logoColor=7DEBFF&labelColor=06111F" alt="Portfolio"/></a>
-<a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289"><img src="https://img.shields.io/badge/LINKEDIN-0B2538?style=for-the-badge&logo=linkedin&logoColor=7DEBFF&labelColor=06111F" alt="LinkedIn"/></a>
-<a href="mailto:web.shujaa10@gmail.com"><img src="https://img.shields.io/badge/CONTACT-0B2538?style=for-the-badge&logo=gmail&logoColor=7DEBFF&labelColor=06111F" alt="Email"/></a>
-<a href="https://github.com/Shujaa396?tab=repositories"><img src="https://img.shields.io/badge/PROJECTS-0B2538?style=for-the-badge&logo=github&logoColor=7DEBFF&labelColor=06111F" alt="Repositories"/></a>
+<sub>◈ &nbsp; DESIGN-DRIVEN DEVELOPMENT &nbsp; ◈ &nbsp; FULL-STACK ENGINEERING &nbsp; ◈ &nbsp; CONTINUOUS EXPLORATION &nbsp; ◈</sub>
 
 <br/><br/>
 
-<img src="https://komarev.com/ghpvc/?username=Shujaa396&style=for-the-badge&color=0E7490&label=VISITORS" alt="Profile views"/>
-<img src="https://img.shields.io/github/followers/Shujaa396?style=for-the-badge&logo=github&label=FOLLOWERS&color=155E75&labelColor=06111F" alt="Followers"/>
-<img src="https://img.shields.io/github/stars/Shujaa396?style=for-the-badge&logo=github&label=STARS&color=155E75&labelColor=06111F" alt="Stars"/>
+<table>
+<tr>
+<td align="center">
+<a href="https://shujaa-portfolio.vercel.app/"><img src="https://img.shields.io/badge/◈_PORTFOLIO-071827?style=for-the-badge&logo=vercel&logoColor=67E8F9&labelColor=0B2538" alt="Portfolio"/></a>
+</td>
+<td align="center">
+<a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289"><img src="https://img.shields.io/badge/◈_LINKEDIN-071827?style=for-the-badge&logo=linkedin&logoColor=67E8F9&labelColor=0B2538" alt="LinkedIn"/></a>
+</td>
+<td align="center">
+<a href="mailto:web.shujaa10@gmail.com"><img src="https://img.shields.io/badge/◈_CONTACT-071827?style=for-the-badge&logo=gmail&logoColor=67E8F9&labelColor=0B2538" alt="Email"/></a>
+</td>
+<td align="center">
+<a href="https://github.com/Shujaa396?tab=repositories"><img src="https://img.shields.io/badge/◈_PROJECTS-071827?style=for-the-badge&logo=github&logoColor=67E8F9&labelColor=0B2538" alt="Repositories"/></a>
+</td>
+</tr>
+</table>
+
+<br/>
+
+<img src="https://komarev.com/ghpvc/?username=Shujaa396&style=for-the-badge&color=164E63&label=◈%20VISITORS" alt="Profile views"/>
+<img src="https://img.shields.io/github/followers/Shujaa396?style=for-the-badge&logo=github&label=FOLLOWERS&color=164E63&labelColor=071827" alt="Followers"/>
+<img src="https://img.shields.io/github/stars/Shujaa396?style=for-the-badge&logo=github&label=STARS&color=312E81&labelColor=071827" alt="Stars"/>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:020617,25:22D3EE,50:6366F1,75:22D3EE,100:020617" alt="Neon divider"/>
 
 </div>
-
 ---
 
 <table>
