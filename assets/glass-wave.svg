@@ -1,18 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190">
-<defs>
- <linearGradient id="w" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#22d3ee"/><stop offset=".48" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
- <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#22d3ee" stop-opacity=".25"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient>
- <filter id="g"><feGaussianBlur stdDeviation="7"/></filter>
- </defs>
- <rect width="1200" height="190" rx="24" fill="#071827"/>
- <path d="M0 112 C150 10 260 175 410 90 S670 18 820 92 S1060 172 1200 60 L1200 190 L0 190Z" fill="url(#fill)"/>
- <path d="M0 112 C150 10 260 175 410 90 S670 18 820 92 S1060 172 1200 60" fill="none" stroke="url(#w)" stroke-width="13" opacity=".28" filter="url(#g)"/>
- <path d="M0 112 C150 10 260 175 410 90 S670 18 820 92 S1060 172 1200 60" fill="none" stroke="url(#w)" stroke-width="3">
-  <animate attributeName="d" dur="9s" repeatCount="indefinite" values="M0 112 C150 10 260 175 410 90 S670 18 820 92 S1060 172 1200 60;M0 75 C150 170 260 5 410 100 S670 160 820 60 S1060 15 1200 110;M0 112 C150 10 260 175 410 90 S670 18 820 92 S1060 172 1200 60"/>
- </path>
- <path d="M0 135 C170 70 270 180 440 120 S700 45 870 125 S1070 140 1200 100" fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity=".55">
-  <animate attributeName="d" dur="12s" repeatCount="indefinite" values="M0 135 C170 70 270 180 440 120 S700 45 870 125 S1070 140 1200 100;M0 105 C170 160 270 60 440 105 S700 155 870 80 S1070 50 1200 135;M0 135 C170 70 270 180 440 120 S700 45 870 125 S1070 140 1200 100"/>
- </path>
- <g fill="#cffafe"><circle cx="170" cy="75" r="2"><animate attributeName="opacity" values=".25;1;.25" dur="3s" repeatCount="indefinite"/></circle><circle cx="830" cy="92" r="2"><animate attributeName="opacity" values="1;.2;1" dur="4s" repeatCount="indefinite"/></circle><circle cx="1050" cy="118" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" repeatCount="indefinite"/></circle></g>
- <rect x="1" y="1" width="1198" height="188" rx="23" fill="none" stroke="#a5f3fc" stroke-opacity=".2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="210" viewBox="0 0 1200 210">
+<defs><linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#22d3ee"/><stop offset=".52" stop-color="#60a5fa"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#22d3ee" stop-opacity=".22"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<rect width="1200" height="210" rx="24" fill="#050d1b"/>
+<path d="M0 118 C140 15 270 190 420 103 S690 26 830 105 S1060 185 1200 65 L1200 210 L0 210Z" fill="url(#area)"/>
+<path d="M0 118 C140 15 270 190 420 103 S690 26 830 105 S1060 185 1200 65" fill="none" stroke="url(#line)" stroke-width="15" opacity=".35" filter="url(#b)"/>
+<path d="M0 118 C140 15 270 190 420 103 S690 26 830 105 S1060 185 1200 65" fill="none" stroke="url(#line)" stroke-width="3"><animate attributeName="d" dur="8s" repeatCount="indefinite" values="M0 118 C140 15 270 190 420 103 S690 26 830 105 S1060 185 1200 65;M0 70 C140 175 270 35 420 118 S690 175 830 65 S1060 20 1200 125;M0 118 C140 15 270 190 420 103 S690 26 830 105 S1060 185 1200 65"/></path>
+<path d="M0 150 C170 80 290 190 455 128 S735 50 900 135 S1080 160 1200 112" fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity=".7"><animate attributeName="d" dur="11s" repeatCount="indefinite" values="M0 150 C170 80 290 190 455 128 S735 50 900 135 S1080 160 1200 112;M0 115 C170 185 290 70 455 115 S735 175 900 90 S1080 55 1200 150;M0 150 C170 80 290 190 455 128 S735 50 900 135 S1080 160 1200 112"/></path>
+<g fill="#dffaff"><circle cx="160" cy="80" r="2"><animate attributeName="cy" values="80;120;80" dur="4s" repeatCount="indefinite"/></circle><circle cx="820" cy="100" r="2"><animate attributeName="cy" values="100;65;100" dur="3s" repeatCount="indefinite"/></circle><circle cx="1050" cy="120" r="2"><animate attributeName="cy" values="120;80;120" dur="3.7s" repeatCount="indefinite"/></circle></g>
+<rect x="1" y="1" width="1198" height="208" rx="23" fill="none" stroke="#67e8f9" stroke-opacity=".22"/>
 </svg>
