@@ -145,7 +145,7 @@ I build responsive frontends, practical backend systems, and full-stack applicat
 
 <div align="center">
 
-![GitHub profile trophies](https://github-profile-trophy.vercel.app/?username=Shujaa396&theme=algolia&no-frame=true&no-bg=true&margin-w=10&row=1&column=6)
+![GitHub profile trophies](https://gitshine.com/trophy?username=Shujaa396&theme=algolia&no-frame=true&no-bg=true&margin-w=10&row=1&column=6)
 
 </div>
 
