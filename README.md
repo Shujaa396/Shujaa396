@@ -137,7 +137,7 @@ I build responsive frontends, practical backend systems, and full-stack applicat
 
 <br/><br/>
 
-![GitHub activity graph](https://github-readme-activity-graph.vercel.app/graph?username=Shujaa396&bg_color=071827&color=E0F7FF&line=22D3EE&point=8B5CF6&area=true&hide_border=true&custom_title=Contribution%20Activity)
+![GitHub activity graph](https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Shujaa396&bg_color=071827&color=E0F7FF&line=22D3EE&point=8B5CF6&area=true&hide_border=true&custom_title=Contribution%20Activity)
 
 </div>
 
