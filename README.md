@@ -6,7 +6,7 @@
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=venom&height=300&text=SHUJAA%20HUSSAIN&fontSize=66&fontColor=E0F7FF&fontAlignY=40&desc=FULL-STACK%20DEVELOPER%20%E2%80%A2%20DIGITAL%20CREATOR&descSize=16&descAlignY=62&color=0:020617,18:082F49,38:164E63,62:312E81,82:172554,100:020617&stroke=67E8F9&strokeWidth=1" alt="Neon futuristic developer hero"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2200&pause=650&color=67E8F9&center=true&vCenter=true&width=760&lines=%3E+Building+digital+experiences+that+feel+alive...;%3E+Engineering+full-stack+systems...;%3E+Exploring+AI%2C+automation+%26+new ideas...;%3E+Turning+ambitious+ideas+into+reality." alt="Animated terminal introduction"/>
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2200&pause=650&color=67E8F9&center=true&vCenter=true&width=760&lines=%3E+Building+digital+experiences+that+feel+alive...;%3E+Engineering+full-stack+systems...;%3E+Exploring+AI%2C+automation+%26+new+ideas...;%3E+Turning+ambitious+ideas+into+reality." alt="Animated terminal introduction"/>
 
 <br/>
 
