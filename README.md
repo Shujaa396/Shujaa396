@@ -133,7 +133,7 @@ I build responsive frontends, practical backend systems, and full-stack applicat
 
 <br/><br/>
 
-<img width="88%" src="https://streak-stats.demolab.com?user=Shujaa396&hide_border=true&background=071827&ring=67E8F9&fire=8B5CF6&currStreakLabel=67E8F9&sideLabels=E0F7FF&dates=8BAAB8" alt="GitHub contribution streak"/>
+<img width="88%" src="https://streak-stats.demolab.com?user=Shujaa396&hide_border=true&background=071827&stroke=164E63&ring=67E8F9&fire=8B5CF6&currStreakNum=67E8F9&sideNums=FFFFFF&currStreakLabel=67E8F9&sideLabels=E0F7FF&dates=8BAAB8" alt="GitHub contribution streak"/>
 
 <br/><br/>
 
