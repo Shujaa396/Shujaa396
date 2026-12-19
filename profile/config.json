@@ -3,98 +3,82 @@
   "name": "Shujaa",
   "fullName": "Syed Shujaa Hussain",
   "role": "Full-stack developer building modern web products",
-  "location": "Pakistan",
+  "roles": [
+    "Full-Stack Web Developer",
+    "React · Next.js · Node.js · FastAPI",
+    "Supabase · PostgreSQL · Firebase",
+    "Building APIs, dashboards & product UIs"
+  ],
+  "location": "Islamabad, Pakistan",
   "avatarUrl": "https://github.com/Shujaa396.png",
   "email": "web.shujaa10@gmail.com",
   "portfolio": "https://shujaa-portfolio.vercel.app/",
   "github": "https://github.com/Shujaa396",
   "linkedin": "https://linkedin.com/in/syed-shujaa-hussain-69113b289",
-  "instagram": "",
   "about": [
     "Building full-stack web applications and polished product experiences",
+    "Working on NEXUS: a multi-branch business platform on Next.js, FastAPI and Supabase",
     "Exploring backend systems, APIs, databases and automation",
-    "Shipped InventoryHub and a React/Vite developer portfolio",
+    "Shipped InventoryHub, SiteSense AI and a React/Vite developer portfolio",
     "Growing through practical projects and continuous learning"
   ],
   "stack": [
-    "HTML5",
-    "CSS3",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Node.js",
-    "Python",
-    "FastAPI",
-    "C++",
-    "Java",
-    "Firebase",
-    "MongoDB",
-    "PostgreSQL",
-    "SQL",
-    "REST APIs",
-    "Tailwind CSS",
-    "Git",
-    "GitHub",
-    "Vercel",
-    "Figma"
+    "HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Vite", "Node.js", "Express",
+    "Python", "FastAPI", "Flutter", "C++", "Java", "Firebase", "Supabase", "MongoDB", "PostgreSQL",
+    "SQL", "REST APIs", "Tailwind CSS", "Git", "GitHub", "Vercel", "Figma"
   ],
   "projects": [
     {
-      "name": "Inventory Management System",
-      "repo": "inventory-management-system",
-      "description": "Inventory management application with persistent data and authentication.",
-      "language": "TypeScript",
-      "tags": [
-        "React",
-        "Supabase",
-        "PostgreSQL"
-      ]
+      "name": "SiteSense AI",
+      "repo": "sitesense-ai",
+      "live": "https://sitesense-ai-peach.vercel.app",
+      "description": "AI-assisted website audit dashboard covering performance, SEO, accessibility and best practices.",
+      "language": "JavaScript",
+      "tags": ["React", "Vite", "PageSpeed API", "Gemini"]
     },
     {
-      "name": "Nexus Business Platform",
+      "name": "NEXUS Business Platform",
       "repo": "nexus-business-platform",
-      "description": "A business platform project focused on practical full-stack workflows.",
+      "live": "https://nexus-business-platform-one.vercel.app",
+      "description": "Multi-branch business management and analytics platform with RBAC, inventory, sales, invoicing and procurement.",
       "language": "TypeScript",
-      "tags": [
-        "Full-stack",
-        "Web app",
-        "APIs"
-      ]
+      "tags": ["Next.js", "TypeScript", "FastAPI", "Supabase"]
+    },
+    {
+      "name": "InventoryHub",
+      "repo": "inventory-management-system",
+      "live": "https://inventoryhub-zeta.vercel.app",
+      "description": "Responsive inventory dashboard with Supabase Auth, PostgreSQL persistence and per-user data isolation.",
+      "language": "JavaScript",
+      "tags": ["JavaScript", "Supabase", "PostgreSQL"]
     },
     {
       "name": "Shujaa Portfolio",
       "repo": "shujaa-portfolio",
-      "description": "Personal portfolio showcasing services, projects and live demos.",
+      "live": "https://shujaa-portfolio.vercel.app/",
+      "description": "Responsive React portfolio with project demos, services, visitor reviews and a server-backed contact form.",
       "language": "JavaScript",
-      "tags": [
-        "React",
-        "Vite",
-        "Firebase"
-      ]
+      "tags": ["React 19", "Vite", "Framer Motion"]
+    },
+    {
+      "name": "DOOMSDAY: MCU Archives",
+      "repo": "doomsday-mcu-archives",
+      "live": "https://doomsday-mcu-archives.vercel.app",
+      "description": "Unofficial fan-made Marvel Cinematic Universe reference site built with React and Vite.",
+      "language": "JavaScript",
+      "tags": ["React", "Vite", "Fan project"]
+    },
+    {
+      "name": "BatteryGuard",
+      "repo": "BatteryGuard",
+      "live": "",
+      "description": "Phone battery monitor mobile application built with Flutter.",
+      "language": "Dart",
+      "tags": ["Flutter", "Dart", "Mobile"]
     }
   ],
   "colors": {
-    "light": {
-      "bg": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "muted": "#7A5E5A",
-      "empty": "#F1E2DD",
-      "low": "#F7C6BF",
-      "mid": "#F08A80",
-      "high": "#E1141A",
-      "max": "#9A0B10"
-    },
-    "dark": {
-      "bg": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "muted": "#A98F8B",
-      "empty": "#24100F",
-      "low": "#5A0D12",
-      "mid": "#9A1218",
-      "high": "#E1141A",
-      "max": "#FF5A5E"
-    }
+    "light": { "bg": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A", "empty": "#F1E2DD", "low": "#F7C6BF", "mid": "#F08A80", "high": "#E1141A", "max": "#9A0B10" },
+    "dark":  { "bg": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B", "empty": "#24100F", "low": "#5A0D12", "mid": "#9A1218", "high": "#E1141A", "max": "#FF5A5E" }
   }
 }
