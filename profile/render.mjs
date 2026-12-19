@@ -70,7 +70,7 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',mo
 @keyframes blink{50%{opacity:0}}
 @keyframes pulse{0%,100%{opacity:.35;transform:scale(.75)}50%{opacity:1;transform:scale(1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes sheen{0%,58%{transform:translateX(-320px)}100%{transform:translateX(${w + 80}px)}}
+@keyframes sheen{0%,58%{transform:translateX(0)}100%{transform:translateX(${w + 400}px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.sheen{display:none}}
 ${extra}</style>`;
 
@@ -79,7 +79,7 @@ const wrap = (w, h, body, c, extra = '', alt = '') =>
   css(c, w, extra) +
   `<defs><clipPath id="cl"><rect width="${w}" height="${h}" rx="22"/></clipPath><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="${c.high}" stop-opacity="0"/><stop offset=".5" stop-color="${c.high}" stop-opacity=".12"/><stop offset="1" stop-color="${c.high}" stop-opacity="0"/></linearGradient></defs>` +
   `<rect class="bg" width="${w}" height="${h}" rx="22"/>` +
-  `<g clip-path="url(#cl)"><rect class="sheen" x="0" y="0" width="260" height="${h}" fill="url(#sh)"/></g>` +
+  `<g clip-path="url(#cl)"><rect class="sheen" x="-320" y="0" width="260" height="${h}" fill="url(#sh)"/></g>` +
   body +
   `<rect class="bd" x="1" y="1" width="${w - 2}" height="${h - 2}" rx="22"/></svg>`;
 
@@ -95,21 +95,20 @@ for (const mode of ['light', 'dark']) {
 
   /* header: avatar, typed name, rotating roles, wave grid */
   {
-    const W = 1280, H = 420, nx = 300, ny = 214, n = cfg.fullName.length, nw = cw(cfg.fullName, 56);
+    const W = 1280, H = 420, nx = 300, ny = 214;
     const R = cfg.roles, N = R.length, per = 3.2, hi = Math.max(1, 100 / N - 6).toFixed(2), end = (100 / N - 1).toFixed(2);
     const extra = `
-.cover{animation:type 2.2s steps(${n}) .5s both}
-.cur{animation:cursor 2.2s steps(${n}) .5s both,blink 1s step-end 2.7s infinite}
-@keyframes type{to{transform:translateX(${nw}px)}}
-@keyframes cursor{to{transform:translateX(${nw}px)}}
+.ch{animation:ch .1s step-end both}
+.tc{animation:tc 1s step-end ${(0.5 + cfg.fullName.length * 0.11).toFixed(2)}s infinite}
+@keyframes ch{from{fill-opacity:0}to{fill-opacity:1}}
+@keyframes tc{0%,49%{fill-opacity:1}50%,100%{fill-opacity:0}}
 .role{font-size:24px;font-weight:700;fill:${c.high};animation:role ${(N * per).toFixed(1)}s ease-out infinite backwards}
-@keyframes role{0%{opacity:0;transform:translateY(10px)}6%,${hi}%{opacity:1;transform:none}${end}%,100%{opacity:0;transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){.cover,.cur,.sheen{display:none}.role{opacity:0}.role.r0{opacity:1}}`;
+@keyframes role{0%{opacity:0;transform:translateY(10px)}6%,${hi}%{opacity:1;transform:none}${end}%,100%{opacity:0;transform:translateY(-8px)}}`;
     let body = T(nx, 132, '$ whoami', 'small', 'style="font-size:17px"');
-    body += T(nx, ny, cfg.fullName, 'big');
-    body += `<rect class="cover" x="${nx}" y="${ny - 52}" width="${nw + 14}" height="70" fill="${c.bg}"/>`;
-    body += `<rect class="cur acc" x="${nx}" y="${ny - 50}" width="4" height="62"/>`;
-    body += R.map((r, i) => T(nx, 268, r, i === 0 ? 'role r0' : 'role', `style="animation-delay:${(i * per).toFixed(1)}s"`)).join('');
+    body += `<text x="${nx}" y="${ny}" class="big" xml:space="preserve">` +
+      [...cfg.fullName].map((ch, i) => `<tspan class="ch" style="animation-delay:${(0.5 + i * 0.11).toFixed(2)}s">${ch === ' ' ? '&#160;' : esc(ch)}</tspan>`).join('') +
+      `<tspan class="tc" fill-opacity="0" style="fill:${c.high}">|</tspan></text>`;
+    body += R.map((r, i) => T(nx, 268, r, 'role', `${i ? 'opacity="0" ' : ''}style="animation-delay:${(i * per).toFixed(1)}s"`)).join('');
     body += `<circle class="pulse acc" cx="${nx + 7}" cy="313" r="6"/>` + T(nx + 26, 318, cfg.location, 'body', 'style="font-size:17px"');
     body += T(nx, 378, 'FULL-STACK  /  WEB  /  PRODUCT ENGINEERING', 'small');
     // avatar with rotating dashed ring
