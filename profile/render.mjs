@@ -57,6 +57,7 @@ const mono = pts => {
   return d;
 };
 const fmtDate = (s, o = { month: 'short', day: 'numeric' }) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', { ...o, timeZone: 'UTC' });
+const mix = (a, b, t) => { const q = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = q(a), B = q(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 const css = (c, w, extra = '') => `<style>
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
 .bg{fill:${c.bg}}.bd{fill:none;stroke:${c.border};stroke-width:2}
@@ -76,6 +77,13 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',mo
 .rise{animation:rise 14s ease-out infinite backwards}
 .growy{transform-box:fill-box;transform-origin:center bottom;animation:growy 10s cubic-bezier(.2,.8,.2,1) infinite backwards}
 .nudge{animation:nudge 1.8s ease-in-out infinite}
+.bld{transform-box:fill-box;transform-origin:center bottom;animation:bld 20s cubic-bezier(.2,.8,.2,1) infinite backwards}
+.win{animation:win 4s steps(1) infinite}
+.road{animation:road 1.2s linear infinite}
+.car{animation:car 16s linear infinite}
+.car2{animation:car2 22s linear infinite}
+.bub{animation:bub 7s linear infinite backwards}
+.bob{animation:bob 2.4s ease-in-out infinite}
 .grow{transform-box:fill-box;transform-origin:left center;animation:grow 10s cubic-bezier(.2,.8,.2,1) infinite backwards}
 .blink{animation:blink 1.1s step-end infinite}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
@@ -85,6 +93,13 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',mo
 @keyframes cell{0%,100%{opacity:.28}35%,65%{opacity:1}}
 @keyframes growy{0%{transform:scaleY(0)}16%,84%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
 @keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-4px)}}
+@keyframes bld{0%{transform:scaleY(0);opacity:0}7%,90%{transform:scaleY(1);opacity:1}97%,100%{transform:scaleY(0);opacity:0}}
+@keyframes win{0%,55%{opacity:1}56%,70%{opacity:.12}71%,100%{opacity:1}}
+@keyframes road{to{stroke-dashoffset:-26}}
+@keyframes car{from{transform:translateX(-60px)}to{transform:translateX(1340px)}}
+@keyframes car2{from{transform:translateX(1340px)}to{transform:translateX(-60px)}}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.75}100%{transform:translateY(-170px);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes rise{0%{opacity:0;transform:translateY(14px)}8%,84%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes grow{0%{transform:scaleX(0)}16%,84%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
 @keyframes blink{50%{opacity:0}}
@@ -344,6 +359,94 @@ for (const mode of ['light', 'dark']) {
     cards['btn-nolive-' + mode] = wrap(BW, BH, `<rect x="4" y="4" width="${BW - 8}" height="${BH - 8}" rx="19" fill="none" stroke="${c.border}" stroke-width="2" stroke-dasharray="6 6"/>` + lab(83, 'NO DEMO', c.muted, 14) + T(cx, 105, 'SOURCE ONLY', 'small', 'text-anchor="middle" style="font-size:11px"'), c, '', 'No live demo');
   }
 
+  /* stat panels: repos, stars, PRs, followers */
+  {
+    const star = Array.from({ length: 10 }, (_, k) => { const r = k % 2 ? 9.5 : 23, a = (-90 + 36 * k) * Math.PI / 180; return (24 + r * Math.cos(a)).toFixed(1) + ',' + (24 + r * Math.sin(a)).toFixed(1); }).join(' ');
+    const icons = {
+      repos: [c.high, c.mid, c.low].map((f, k) => `<rect class="grow" style="animation-delay:${k * 220}ms;fill:${f}" x="0" y="${k * 17}" width="${48 - k * 6}" height="12" rx="5"/>`).join(''),
+      stars: `<polygon class="pulse" points="${star}" fill="${c.high}"/><circle class="pop" cx="45" cy="6" r="2.6" fill="${c.mid}"/><circle class="pop" style="animation-delay:900ms" cx="4" cy="42" r="2.2" fill="${c.mid}"/>`,
+      prs: `<path d="M8,34 C8,22 40,28 40,14" fill="none" stroke="${c.mid}" stroke-width="3"/><line x1="8" y1="14" x2="8" y2="34" stroke="${c.mid}" stroke-width="3"/><circle cx="8" cy="8" r="6" fill="${c.bg}" stroke="${c.high}" stroke-width="3"/><circle cx="8" cy="40" r="6" fill="${c.bg}" stroke="${c.high}" stroke-width="3"/><circle cx="40" cy="8" r="6" fill="${c.bg}" stroke="${c.high}" stroke-width="3"/><circle cx="8" cy="34" r="3.5" fill="${c.high}"><animateMotion dur="2.4s" repeatCount="indefinite" path="M0,0 C0,-12 32,-6 32,-20"/></circle>`,
+      followers: `<g class="bob"><circle cx="16" cy="14" r="8" fill="${c.high}"/><path d="M2,46 Q2,26 16,26 Q30,26 30,46 Z" fill="${c.high}"/></g><g class="bob" style="animation-delay:600ms"><circle cx="36" cy="18" r="6" fill="${c.mid}"/><path d="M26,46 Q28,32 36,32 Q46,32 46,46 Z" fill="${c.mid}"/></g>`
+    };
+    [['repos', 'REPOSITORIES', 'PUBLIC', d.repos], ['stars', 'STARS', 'EARNED', d.stars], ['prs', 'PULL REQUESTS', 'OPENED', d.pullRequests], ['followers', 'FOLLOWERS', 'COMMUNITY', d.followers]].forEach(([k, label, sub, v], i) => {
+      const body = T(28, 46, label, 'small', `style="font-weight:700;fill:${c.text}"`) + T(28, 66, sub, 'small') +
+        `<g transform="translate(224,24)">${icons[k]}</g>` + T(28, 124, String(v ?? 0), 'num', 'style="font-size:54px"') +
+        `<rect class="grow acc" style="animation-delay:${i * 200}ms" x="28" y="138" width="64" height="4" rx="2"/>`;
+      cards['panel-' + k + '-' + mode] = wrap(300, 150, body, c, '', `${label}: ${v ?? 0}`);
+    });
+  }
+
+  /* city: a skyline where each building is one day */
+  {
+    const W = 1280, H = 428, pitch = 19, bw = 14, ddx = 7, ddy = -5, x0 = 64, yBase = 262, rowStep = 12, maxH = 140;
+    const mxd = Math.max(...calDays.map(x => x.contributionCount), 1), cols = Math.floor((calDays.length - 1 + calFirst) / 7) + 1;
+    const hsh = (a, b) => ((a * 73856093) ^ (b * 19349663)) >>> 0;
+    let body = title(40, 'CONTRIBUTION CITY', c) + T(1240, 50, 'ONE BUILDING = ONE DAY', 'small', 'text-anchor="end"');
+    for (let k = 0; k < 14; k++) { const h = hsh(k + 1, 7); body += `<circle class="pop" style="animation-delay:${h % 3000}ms" cx="${480 + (h % 760)}" cy="${72 + ((h >> 8) % 70)}" r="${(1.5 + (h % 3) * 0.6).toFixed(1)}" fill="${c.mid}"/>`; }
+    for (let j = 0; j < 7; j++) for (let i = 0; i < cols; i++) {
+      const idx = i * 7 + j - calFirst; if (idx < 0 || idx >= calDays.length) continue;
+      const n = calDays[idx].contributionCount, X = x0 + i * pitch, Y = yBase + j * rowStep;
+      if (n === 0) { body += `<polygon points="${X},${Y} ${X + bw},${Y} ${X + bw + ddx},${Y + ddy} ${X + ddx},${Y + ddy}" fill="${c.empty}"/>`; continue; }
+      const h = Math.round(8 + Math.sqrt(n / mxd) * (maxH - 8)), base = n < 3 ? c.mid : n < 15 ? c.high : c.max;
+      let g = `<polygon points="${X},${Y} ${X + bw},${Y} ${X + bw},${Y - h} ${X},${Y - h}" fill="${base}"/>` +
+        `<polygon points="${X},${Y - h} ${X + bw},${Y - h} ${X + bw + ddx},${Y - h + ddy} ${X + ddx},${Y - h + ddy}" fill="${mix(base, '#ffffff', 0.35)}"/>` +
+        `<polygon points="${X + bw},${Y} ${X + bw + ddx},${Y + ddy} ${X + bw + ddx},${Y - h + ddy} ${X + bw},${Y - h}" fill="${mix(base, '#000000', 0.3)}"/>`;
+      if (h >= 34) for (let wy = Y - 10; wy > Y - h + 6; wy -= 9) for (const wx of [X + 3, X + bw - 6]) g += `<rect class="win" style="animation-delay:${hsh(wx, wy) % 4000}ms" x="${wx}" y="${wy - 4}" width="3" height="4" rx=".6" fill="#FFF1B8"/>`;
+      body += `<g class="bld" style="animation-delay:${i * 38 + j * 70}ms">${g}</g>`;
+    }
+    body += `<rect x="40" y="340" width="1200" height="8" rx="4" fill="${c.border}"/><rect x="40" y="352" width="1200" height="30" rx="10" fill="${c.empty}"/><line class="road" x1="52" y1="367" x2="1228" y2="367" stroke="${c.muted}" stroke-opacity=".55" stroke-width="2" stroke-dasharray="14 12"/>`;
+    const car = (y, col, cls, flip) => `<g class="${cls}"><g${flip ? ' transform="translate(26,0) scale(-1,1)"' : ''}><rect x="0" y="${y}" width="26" height="8" rx="3" fill="${col}"/><rect x="6" y="${y - 5}" width="12" height="6" rx="2" fill="${c.max}"/><circle cx="6" cy="${y + 8}" r="2.6" fill="${c.text}"/><circle cx="20" cy="${y + 8}" r="2.6" fill="${c.text}"/></g></g>`;
+    body += car(356, c.high, 'car', false) + car(372, c.mid, 'car2', true);
+    const px = 48, py = 66;
+    body += `<rect x="${px}" y="${py}" width="380" height="142" rx="16" fill="${c.bg}" fill-opacity=".94" stroke="${c.border}" stroke-width="2"/>` + T(px + 20, py + 30, 'CITY STATS', 'small', 'style="letter-spacing:3px;font-weight:800;fill:' + c.high + '"');
+    [['POPULATION', `${d.contributions} contributions`], ['TALLEST TOWER', `${bestDay.contributionCount} on ${fmtDate(bestDay.date)}`], ['LONGEST BOULEVARD', `${d.longestStreak} day${d.longestStreak === 1 ? '' : 's'} in a row`]].forEach(([l, v], k) => {
+      body += T(px + 20, py + 62 + k * 30, l, 'small') + T(px + 360, py + 63 + k * 30, v, 'body', 'text-anchor="end" style="font-size:16px;font-weight:700"');
+    });
+    let lx = 40; [['LOT (NO COMMITS)', c.empty], ['LOW-RISE (1-2)', c.mid], ['MID-RISE (3-14)', c.high], ['TOWER (15+)', c.max]].forEach(([l, f]) => {
+      body += `<rect x="${lx}" y="401" width="14" height="14" rx="3" fill="${f}"/>` + T(lx + 22, 412, l, 'small'); lx += 22 + cw(l, 13) + l.length + 30;
+    });
+    body += sampleTag(1240, 412);
+    cards['city-' + mode] = wrap(W, H, body, c, '', `Contribution city: ${d.contributions} contributions, tallest tower ${bestDay.contributionCount}`);
+  }
+
+  /* fish: swims the calendar and eats only the empty days */
+  {
+    const W = 1280, H = 360, p = 21, cs = 17, T0 = 36, run = 0.96;
+    const cols = Math.floor((calDays.length - 1 + calFirst) / 7) + 1, gx = Math.round((W - ((cols - 1) * p + cs)) / 2), gy = 104;
+    const sweep = (cols - 1) * p, L = 7 * sweep + 6 * p;
+    const sAt = (i, j) => j * (sweep + p) + (j % 2 === 0 ? i * p : (cols - 1 - i) * p);
+    const frac = s => Math.min(run, Math.max(0, s / L) * run);
+    let body = title(40, 'THE EMPTY-DAY FISH', c) + T(1240, 50, 'IT ONLY EATS DAYS WITH ZERO CONTRIBUTIONS', 'small', 'text-anchor="end"');
+    let eaten = 0, spared = 0;
+    for (let j = 0; j < 7; j++) for (let i = 0; i < cols; i++) {
+      const idx = i * 7 + j - calFirst; if (idx < 0 || idx >= calDays.length) continue;
+      const n = calDays[idx].contributionCount, x = gx + i * p, y = gy + j * p;
+      if (n > 0) { spared++; body += `<rect x="${x}" y="${y}" width="${cs}" height="${cs}" rx="4" fill="${shade(n, c)}"/>`; continue; }
+      eaten++;
+      const a = Math.max(0.0005, frac(sAt(i, j) - 14));
+      body += `<rect x="${x}" y="${y}" width="${cs}" height="${cs}" rx="4" fill="${c.empty}"><animate attributeName="opacity" dur="${T0}s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;${a.toFixed(4)};${(a + 0.006).toFixed(4)};0.985;1"/></rect>`;
+    }
+    const tw = (cols - 1) * p + cs;
+    body += `<rect x="${gx}" y="272" width="${tw}" height="6" rx="3" fill="${c.empty}"/><rect x="${gx}" y="272" width="0" height="6" rx="3" fill="${c.high}"><animate attributeName="width" dur="${T0}s" repeatCount="indefinite" values="0;${tw};${tw};0" keyTimes="0;${run};0.985;1"/></rect>`;
+    [[52, 300], [74, 318], [1196, 302], [1220, 322], [1244, 296]].forEach(([bx, by], k) => { body += `<circle class="bub" style="animation-delay:${k * 1300}ms" cx="${bx}" cy="${by}" r="${3 + (k % 3)}" fill="none" stroke="${c.mid}" stroke-width="1.5"/>`; });
+    let pth = 'M0,0'; for (let j = 0; j < 7; j++) { const tx = j % 2 === 0 ? sweep : 0; pth += ` L${tx},${j * p}`; if (j < 6) pth += ` L${tx},${(j + 1) * p}`; }
+    const kts = [0], vals = ['1 1'];
+    for (let j = 0; j < 6; j++) { kts.push(frac((j + 1) * (sweep + p) - p / 2).toFixed(4)); vals.push(j % 2 === 0 ? '-1 1' : '1 1'); }
+    const pac = th => { const a = th * Math.PI / 180, x = (18 * Math.cos(a)).toFixed(2), y = (10 * Math.sin(a)).toFixed(2); return `M0,0 L${x},-${y} A18,10 0 1,0 ${x},${y} Z`; };
+    const shapes = `<g><animateTransform attributeName="transform" type="rotate" values="-14 -14 0;14 -14 0;-14 -14 0" dur=".5s" repeatCount="indefinite"/><polygon points="-14,0 -29,-10 -26,0 -29,10" fill="${c.max}"/></g>` +
+      `<path d="${pac(4)}" fill="${c.high}"><animate attributeName="d" dur=".5s" repeatCount="indefinite" values="${pac(4)};${pac(30)};${pac(4)}"/></path>` +
+      `<ellipse cx="-3" cy="4" rx="9" ry="3" fill="#fff" opacity=".28"/><path d="M-5,-9 Q2,-19 9,-8 Z" fill="${c.max}"/>` +
+      `<circle cx="7" cy="-4" r="3" fill="#fff"/><circle cx="8" cy="-4" r="1.5" fill="#140A0B"/>`;
+    body += `<g transform="translate(${gx + cs / 2},${gy + cs / 2})"><animateMotion dur="${T0}s" repeatCount="indefinite" path="${pth}" keyPoints="0;1;1" keyTimes="0;${run};1" calcMode="linear"/>` +
+      `<animate attributeName="opacity" dur="${T0}s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.972;0.985;0.998;1"/>` +
+      `<g><animateTransform attributeName="transform" type="scale" dur="${T0}s" repeatCount="indefinite" calcMode="discrete" values="${vals.join(';')}" keyTimes="${kts.join(';')}"/>${shapes}</g></g>`;
+    body += T(gx, 322, String(eaten), 'num', `style="fill:${c.high}"`) + T(gx, 344, 'EMPTY DAYS EATEN', 'small');
+    body += T(gx + 300, 322, String(spared), 'num') + T(gx + 300, 344, 'DAYS SPARED (HAVE COMMITS)', 'small');
+    body += T(gx + tw, 322, 'ZERO = SNACK', 'val', 'text-anchor="end"') + T(gx + tw, 344, 'ANY COMMIT = SAFE', 'small', 'text-anchor="end"');
+    body += sampleTag(1240, 76);
+    cards['fish-' + mode] = wrap(W, H, body, c, '', `A fish eats the ${eaten} empty days and spares the ${spared} days with contributions`);
+  }
+
   /* footer: push progress bar */
   {
     const extra = `.fb{animation:fb 8s linear infinite backwards}.fm{animation:fm 8s linear infinite backwards}
@@ -369,6 +472,8 @@ const projectRows = cfg.projects.map((p, i) => {
     (p.live ? `<a href="${p.live}">${pimg('btn-live', '11%', 'Live demo of ' + p.name)}</a>` : pimg('btn-nolive', '11%', 'No live demo for ' + p.name)) + `</p>`;
 }).join('\n');
 
+const panelLinks = [['repos', `https://github.com/${cfg.username}?tab=repositories`, 'Public repositories'], ['stars', `https://github.com/${cfg.username}?tab=repositories&sort=stargazers`, 'Stars earned'], ['prs', `https://github.com/search?q=author%3A${cfg.username}&type=pullrequests`, 'Pull requests'], ['followers', `https://github.com/${cfg.username}?tab=followers`, 'Followers']];
+const panelRow = `<p align="center">` + panelLinks.map(([n, u, a]) => `<a href="${u}">${pimg('panel-' + n, '24%', a)}</a>`).join('') + `</p>`;
 const readme = `<!-- Generated by profile/render.mjs. Edit profile/config.json to customize. -->
 
 <div align="center">
@@ -378,6 +483,8 @@ ${pic('header', '100%', `${cfg.fullName}, ${cfg.role}`)}
 ${badge('Portfolio', 'E1141A', cfg.portfolio)} ${badge('GitHub', '1E0B0C', cfg.github)} ${badge('LinkedIn', '9A0B10', cfg.linkedin)} ${badge('Email', '7A5E5A', 'mailto:' + cfg.email)}
 
 </div>
+
+${panelRow}
 
 ${pic('about', '100%', 'About me')}
 
@@ -390,6 +497,10 @@ ${pic('streak')}
 ${pic('activity', '100%', 'Weekly activity chart')}
 
 ${pic('weekday', '49%', 'Contributions by weekday')} ${pic('consistency', '49%', 'Consistency ring')}
+
+${pic('city', '100%', 'Contribution city')}
+
+${pic('fish', '100%', 'The empty-day fish')}
 
 ${pic('projects', '100%', 'Selected projects')}
 
