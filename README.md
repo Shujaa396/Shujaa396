@@ -16,6 +16,10 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img alt="streak card" src="profile/cards/streak-light.svg" width="100%"></picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-dark.svg"><img alt="Weekly activity chart" src="profile/cards/activity-light.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekday-dark.svg"><img alt="Contributions by weekday" src="profile/cards/weekday-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/consistency-dark.svg"><img alt="Consistency ring" src="profile/cards/consistency-light.svg" width="49%"></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img alt="projects card" src="profile/cards/projects-light.svg" width="100%"></picture>
 
 | Project | Stack | Links |
