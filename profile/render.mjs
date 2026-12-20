@@ -41,6 +41,22 @@ const wrapText = (s, max, lines = 2) => {
 const hash7 = s => { let h = 5381; for (const ch of s) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return h.toString(16).padStart(8, '0').slice(0, 7); };
 const LANG = { JavaScript: '#F1E05A', TypeScript: '#3178C6', Python: '#3572A5', Dart: '#00B4AB', HTML: '#E34C26', CSS: '#563D7C' };
 
+const mono = pts => {
+  const n = pts.length, dx = [], m = [];
+  for (let i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; m[i] = (pts[i + 1][1] - pts[i][1]) / dx[i]; }
+  const t = [m[0]];
+  for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+  t[n - 1] = m[n - 2];
+  for (let i = 0; i < n - 1; i++) {
+    if (m[i] === 0) { t[i] = t[i + 1] = 0; continue; }
+    const a = t[i] / m[i], b = t[i + 1] / m[i], q = a * a + b * b;
+    if (q > 9) { const k = 3 / Math.sqrt(q); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
+  }
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) { const h = dx[i] / 3; d += `C${(pts[i][0] + h).toFixed(1)},${(pts[i][1] + t[i] * h).toFixed(1)} ${(pts[i + 1][0] - h).toFixed(1)},${(pts[i + 1][1] - t[i + 1] * h).toFixed(1)} ${pts[i + 1][0].toFixed(1)},${pts[i + 1][1].toFixed(1)}`; }
+  return d;
+};
+const fmtDate = (s, o = { month: 'short', day: 'numeric' }) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', { ...o, timeZone: 'UTC' });
 const css = (c, w, extra = '') => `<style>
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
 .bg{fill:${c.bg}}.bd{fill:none;stroke:${c.border};stroke-width:2}
@@ -58,6 +74,7 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',mo
 .pop{transform-box:fill-box;transform-origin:center;animation:pop 6s ease-in-out infinite backwards}
 .cell{animation:cell 7s ease-in-out infinite backwards}
 .rise{animation:rise 14s ease-out infinite backwards}
+.growy{transform-box:fill-box;transform-origin:center bottom;animation:growy 10s cubic-bezier(.2,.8,.2,1) infinite backwards}
 .grow{transform-box:fill-box;transform-origin:left center;animation:grow 10s cubic-bezier(.2,.8,.2,1) infinite backwards}
 .blink{animation:blink 1.1s step-end infinite}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
@@ -65,6 +82,7 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',mo
 .sheen{animation:sheen 10s ease-in-out infinite}
 @keyframes pop{0%,100%{opacity:.18;transform:scale(.6)}40%,60%{opacity:1;transform:scale(1)}}
 @keyframes cell{0%,100%{opacity:.28}35%,65%{opacity:1}}
+@keyframes growy{0%{transform:scaleY(0)}16%,84%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
 @keyframes rise{0%{opacity:0;transform:translateY(14px)}8%,84%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes grow{0%{transform:scaleX(0)}16%,84%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
 @keyframes blink{50%{opacity:0}}
@@ -89,6 +107,17 @@ const sampleTag = (x, y) => d.sample ? T(x, y, 'SAMPLE DATA', 'small', 'text-anc
 
 /* ---------- cards ---------- */
 const cards = {};
+const calDays = d.calendar.slice(-371);
+const calFirst = new Date(calDays[0].date + 'T00:00:00Z').getUTCDay();
+const weekly = [], weekStart = [], wk = [0, 0, 0, 0, 0, 0, 0];
+calDays.forEach((day, i) => {
+  const k = Math.floor((i + calFirst) / 7);
+  weekly[k] = (weekly[k] || 0) + day.contributionCount;
+  if (!weekStart[k]) weekStart[k] = day.date;
+  wk[new Date(day.date + 'T00:00:00Z').getUTCDay()] += day.contributionCount;
+});
+const activeDays = calDays.filter(x => x.contributionCount > 0).length;
+const bestDay = calDays.reduce((a, b) => b.contributionCount > a.contributionCount ? b : a, calDays[0]);
 for (const mode of ['light', 'dark']) {
   const c = cfg.colors[mode];
   const langColors = [c.max, c.high, c.mid, c.low, c.muted, c.border];
@@ -226,6 +255,66 @@ for (const mode of ['light', 'dark']) {
     cards['streak-' + mode] = wrap(W, H, body, c, '', `${d.contributions} contributions in the last year, current streak ${d.currentStreak} days, longest ${d.longestStreak} days`);
   }
 
+  /* activity: weekly line chart that draws itself */
+  {
+    const W = 1280, H = 372, x0 = 96, x1 = 1230, yb = 282, yt = 100, n = weekly.length;
+    const rawMax = Math.max(...weekly, 1), unit = rawMax <= 20 ? 1 : rawMax <= 60 ? 5 : rawMax <= 200 ? 10 : 25, top = Math.ceil(rawMax / (4 * unit)) * 4 * unit;
+    const px = i => x0 + (i / (n - 1)) * (x1 - x0), py = v => yb - (v / top) * (yb - yt);
+    const pts = weekly.map((v, i) => [px(i), py(v)]);
+    const line = mono(pts), area = line + `L${x1},${yb}L${x0},${yb}Z`;
+    let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    len = Math.ceil(len * 1.4 + 60);
+    const extra = `.draw{stroke-dasharray:${len} ${len};animation:draw 12s ease-in-out infinite backwards}.fadein{animation:fadein 12s ease-in-out infinite backwards}
+@keyframes draw{0%{stroke-dashoffset:${len}}32%,88%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:${len}}}
+@keyframes fadein{0%,12%{opacity:0}40%,88%{opacity:1}98%,100%{opacity:0}}`;
+    let body = title(40, 'WEEKLY ACTIVITY', c);
+    for (let g = 0; g <= 4; g++) {
+      const y = yb - g * (yb - yt) / 4;
+      body += `<rect x="${x0}" y="${y - 1}" width="${x1 - x0}" height="2" fill="${c.border}"/>` + T(x0 - 16, y + 5, String(Math.round(top * g / 4)), 'small', 'text-anchor="end"');
+    }
+    let lastM = '';
+    weekStart.forEach((ds, i) => { const m = ds.slice(0, 7); if (m !== lastM) { const yr = lastM === '' || ds.slice(5, 7) === '01' ? " '" + ds.slice(2, 4) : ''; lastM = m; body += T(px(i), yb + 34, fmtDate(ds, { month: 'short' }).toUpperCase() + yr, 'small', 'text-anchor="middle"'); } });
+    const pi = weekly.indexOf(rawMax), ppx = pts[pi][0], ppy = pts[pi][1], atEnd = ppx > x1 - 280;
+    body += `<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.high}" stop-opacity=".35"/><stop offset="1" stop-color="${c.high}" stop-opacity="0"/></linearGradient></defs>`;
+    body += `<path class="fadein" d="${area}" fill="url(#ar)"/>`;
+    body += `<path class="draw" d="${line}" fill="none" stroke="${c.high}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    body += `<circle class="pulse acc" cx="${ppx.toFixed(1)}" cy="${ppy.toFixed(1)}" r="9"/><circle cx="${ppx.toFixed(1)}" cy="${ppy.toFixed(1)}" r="4.5" fill="${c.bg}" stroke="${c.high}" stroke-width="2.5"/>`;
+    body += T(atEnd ? ppx - 18 : ppx + 18, ppy + 5, `PEAK WEEK · ${rawMax}`, 'small', `text-anchor="${atEnd ? 'end' : 'start'}" style="font-size:14px;font-weight:800;fill:${c.high}"`);
+    body += sampleTag(1240, 50);
+    cards['activity-' + mode] = wrap(W, H, body, c, extra, `Weekly contributions over the last year, peak week ${rawMax}`);
+  }
+
+  /* weekday: animated bars */
+  {
+    const names = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'], vals = [1, 2, 3, 4, 5, 6, 0].map(k => wk[k]), mx = Math.max(...vals, 1), best = vals.indexOf(mx);
+    let body = title(32, 'WEEKDAY RHYTHM', c) + `<rect x="32" y="301" width="566" height="2" fill="${c.border}"/>`;
+    vals.forEach((v, i) => {
+      const x = 42 + i * 80, h = Math.max(4, Math.round(v / mx * 180)), y = 300 - h, hot = i === best;
+      body += `<rect class="growy" style="animation-delay:${i * 140}ms" x="${x}" y="${y}" width="56" height="${h}" rx="10" fill="${hot ? c.high : c.mid}"/>` +
+        T(x + 28, y - 10, String(v), 'small', `text-anchor="middle" style="font-size:14px;font-weight:800;fill:${hot ? c.high : c.muted}"`) +
+        T(x + 28, 332, names[i], 'small', 'text-anchor="middle"');
+    });
+    body += sampleTag(598, 50);
+    cards['weekday-' + mode] = wrap(630, 372, body, c, '', 'Contributions by weekday: ' + names.map((nm, i) => `${nm} ${vals[i]}`).join(', '));
+  }
+
+  /* consistency: animated ring */
+  {
+    const total = calDays.length, pct = Math.round(activeDays / total * 100), R = 92, cx = 150, cy = 222, C = 2 * Math.PI * R, arc = (C * activeDays / total).toFixed(1);
+    const avg = activeDays ? (d.contributions / activeDays).toFixed(1) : '0', weekMax = Math.max(...weekly);
+    const extra = `.ring{animation:ring 12s ease-in-out infinite backwards}@keyframes ring{0%{stroke-dasharray:0 ${C.toFixed(1)}}30%,88%{stroke-dasharray:${arc} ${C.toFixed(1)}}98%,100%{stroke-dasharray:0 ${C.toFixed(1)}}}`;
+    let body = title(32, 'CONSISTENCY', c);
+    body += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${c.empty}" stroke-width="22"/>`;
+    body += `<circle class="ring" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${c.high}" stroke-width="22" stroke-dasharray="${arc} ${C.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})"/>`;
+    body += T(cx, cy + 14, pct + '%', 'num', 'text-anchor="middle"') + T(cx, cy + 42, 'ACTIVE DAYS', 'small', 'text-anchor="middle"');
+    [['ACTIVE DAYS', `${activeDays} / ${total}`], ['BEST DAY', `${bestDay.contributionCount} · ${fmtDate(bestDay.date)}`], ['BEST WEEK', String(weekMax)], ['AVG / ACTIVE DAY', avg]].forEach(([l, v], i) => {
+      const y = 126 + i * 62;
+      body += `<g class="rise" style="animation-delay:${(i * 0.35).toFixed(2)}s">` + T(330, y, l, 'small') + T(330, y + 28, v, 'val') + `</g>`;
+    });
+    body += sampleTag(598, 50);
+    cards['consistency-' + mode] = wrap(630, 372, body, c, extra, `Active on ${activeDays} of ${total} days (${pct}%)`);
+  }
+
   /* projects */
   {
     const W = 1280, P = cfg.projects, pw = 590, ph = 150, rows = Math.ceil(P.length / 2), H = 92 + rows * (ph + 20) + 2;
@@ -282,6 +371,10 @@ ${pic('stack', '100%', 'Tech stack: ' + cfg.stack.join(', '))}
 ${pic('stats', '49%')} ${pic('languages', '49%')}
 
 ${pic('streak')}
+
+${pic('activity', '100%', 'Weekly activity chart')}
+
+${pic('weekday', '49%', 'Contributions by weekday')} ${pic('consistency', '49%', 'Consistency ring')}
 
 ${pic('projects')}
 
