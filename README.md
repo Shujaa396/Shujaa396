@@ -8,6 +8,8 @@
 
 </div>
 
+<p align="center"><a href="https://github.com/Shujaa396?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/panel-repos-dark.svg"><img alt="Public repositories" src="profile/cards/panel-repos-light.svg" width="24%"></picture></a><a href="https://github.com/Shujaa396?tab=repositories&sort=stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/panel-stars-dark.svg"><img alt="Stars earned" src="profile/cards/panel-stars-light.svg" width="24%"></picture></a><a href="https://github.com/search?q=author%3AShujaa396&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/panel-prs-dark.svg"><img alt="Pull requests" src="profile/cards/panel-prs-light.svg" width="24%"></picture></a><a href="https://github.com/Shujaa396?tab=followers"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/panel-followers-dark.svg"><img alt="Followers" src="profile/cards/panel-followers-light.svg" width="24%"></picture></a></p>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img alt="About me" src="profile/cards/about-light.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img alt="Tech stack: HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vite, Node.js, Express, Python, FastAPI, Flutter, C++, Java, Firebase, Supabase, MongoDB, PostgreSQL, SQL, REST APIs, Tailwind CSS, Git, GitHub, Vercel, Figma" src="profile/cards/stack-light.svg" width="100%"></picture>
@@ -19,6 +21,10 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-dark.svg"><img alt="Weekly activity chart" src="profile/cards/activity-light.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekday-dark.svg"><img alt="Contributions by weekday" src="profile/cards/weekday-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/consistency-dark.svg"><img alt="Consistency ring" src="profile/cards/consistency-light.svg" width="49%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg"><img alt="Contribution city" src="profile/cards/city-light.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/fish-dark.svg"><img alt="The empty-day fish" src="profile/cards/fish-light.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img alt="Selected projects" src="profile/cards/projects-light.svg" width="100%"></picture>
 
