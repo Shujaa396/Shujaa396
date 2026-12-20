@@ -75,6 +75,7 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',mo
 .cell{animation:cell 7s ease-in-out infinite backwards}
 .rise{animation:rise 14s ease-out infinite backwards}
 .growy{transform-box:fill-box;transform-origin:center bottom;animation:growy 10s cubic-bezier(.2,.8,.2,1) infinite backwards}
+.nudge{animation:nudge 1.8s ease-in-out infinite}
 .grow{transform-box:fill-box;transform-origin:left center;animation:grow 10s cubic-bezier(.2,.8,.2,1) infinite backwards}
 .blink{animation:blink 1.1s step-end infinite}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
@@ -83,6 +84,7 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',mo
 @keyframes pop{0%,100%{opacity:.18;transform:scale(.6)}40%,60%{opacity:1;transform:scale(1)}}
 @keyframes cell{0%,100%{opacity:.28}35%,65%{opacity:1}}
 @keyframes growy{0%{transform:scaleY(0)}16%,84%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
+@keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-4px)}}
 @keyframes rise{0%{opacity:0;transform:translateY(14px)}8%,84%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes grow{0%{transform:scaleX(0)}16%,84%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
 @keyframes blink{50%{opacity:0}}
@@ -315,23 +317,31 @@ for (const mode of ['light', 'dark']) {
     cards['consistency-' + mode] = wrap(630, 372, body, c, extra, `Active on ${activeDays} of ${total} days (${pct}%)`);
   }
 
-  /* projects */
+  /* projects: banner, one clickable card per project, matching buttons */
   {
-    const W = 1280, P = cfg.projects, pw = 590, ph = 150, rows = Math.ceil(P.length / 2), H = 92 + rows * (ph + 20) + 2;
-    let body = title(40, 'SELECTED PROJECTS', c);
-    P.forEach((p, i) => {
-      const x = 40 + (i % 2) * (pw + 20), y = 88 + Math.floor(i / 2) * (ph + 20);
-      let g = `<rect x="${x}" y="${y}" width="${pw}" height="${ph}" rx="16" fill="${c.bg}" stroke="${c.border}" stroke-width="2"/>` +
-        `<rect class="grow acc" style="animation-delay:${i * 300}ms" x="${x + 22}" y="${y}" width="84" height="4" rx="2"/>` +
-        T(x + 22, y + 40, p.name, 'h3');
-      if (p.live) g += `<rect x="${x + pw - 88}" y="${y + 20}" width="66" height="24" rx="12" fill="${c.high}"/><circle class="pulse" cx="${x + pw - 74}" cy="${y + 32}" r="3.5" fill="#fff"/>` + T(x + pw - 65, y + 36, 'LIVE', 'tag', 'style="fill:#fff;font-size:11px;font-weight:800;letter-spacing:1px"');
-      wrapText(p.description, 62).forEach((ln, k) => { g += T(x + 22, y + 68 + k * 21, ln, 'desc'); });
-      let tx = x + 22;
-      p.tags.forEach(t => { const w = cw(t, 12) + 22; g += `<rect x="${tx}" y="${y + ph - 40}" width="${w}" height="24" rx="12" fill="${c.empty}" stroke="${c.border}"/>` + T(tx + w / 2, y + ph - 24, t, 'tag', 'text-anchor="middle"'); tx += w + 8; });
-      g += `<circle cx="${x + pw - 22 - cw(p.language, 12) - 14}" cy="${y + ph - 28}" r="5" fill="${LANG[p.language] || c.high}"/>` + T(x + pw - 22, y + ph - 24, p.language, 'tag', 'text-anchor="end"');
-      body += `<g class="rise" style="animation-delay:${(i * 0.3).toFixed(1)}s">${g}</g>`;
+    let body = title(40, 'SELECTED PROJECTS', c) + T(68, 92, 'Click a card for the live demo. Use the buttons for the source code or the live site.', 'small', 'style="font-size:15px"');
+    body += T(1240, 84, String(cfg.projects.length).padStart(2, '0'), 'num', 'text-anchor="end"') + T(1240, 106, 'BUILDS', 'small', 'text-anchor="end"');
+    body += `<rect class="grow acc" x="40" y="108" width="180" height="4" rx="2"/>`;
+    cards['projects-' + mode] = wrap(1280, 124, body, c, '', 'Selected projects');
+
+    const PW = 1000, PH = 146;
+    cfg.projects.forEach((p, i) => {
+      let g = `<rect class="growy acc" style="animation-delay:${i * 250}ms" x="18" y="28" width="6" height="${PH - 56}" rx="3"/>`;
+      g += T(44, 90, String(i + 1).padStart(2, '0'), 'num', `style="font-size:48px;fill:${c.mid}"`);
+      g += T(132, 46, p.name, 'h3', 'style="font-size:22px"');
+      wrapText(p.description, 92).forEach((ln, k) => { g += T(132, 74 + k * 21, ln, 'desc'); });
+      let tx = 132;
+      p.tags.forEach(t => { const w = cw(t, 12) + 22; g += `<rect x="${tx}" y="110" width="${w}" height="24" rx="12" fill="${c.empty}" stroke="${c.border}"/>` + T(tx + w / 2, 126, t, 'tag', 'text-anchor="middle"'); tx += w + 8; });
+      g += `<circle cx="${PW - 36 - cw(p.language, 12) - 14}" cy="122" r="5" fill="${LANG[p.language] || c.high}"/>` + T(PW - 36, 126, p.language, 'tag', 'text-anchor="end"');
+      cards['project-' + i + '-' + mode] = wrap(PW, PH, `<g class="rise" style="animation-delay:${(i * 0.3).toFixed(1)}s">${g}</g>`, c, '', `${p.name}: ${p.description}`);
     });
-    cards['projects-' + mode] = wrap(W, H, body, c, '', 'Selected projects: ' + P.map(p => p.name).join(', '));
+
+    const BW = 147, BH = 146, cx = BW / 2;
+    const arrow = (x, y, col) => `<g class="nudge"><path d="M${x} ${y + 16}L${x + 16} ${y}M${x + 3} ${y}H${x + 16}V${y + 13}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    const lab = (y, s, col, size = 16) => `<text x="${cx}" y="${y}" class="pill" text-anchor="middle" style="font-size:${size}px;letter-spacing:2px" fill="${col}">${esc(s)}</text>`;
+    cards['btn-repo-' + mode] = wrap(BW, BH, arrow(cx - 8, 33, c.high) + lab(95, 'REPO', c.text) + T(cx, 117, 'SOURCE CODE', 'small', 'text-anchor="middle" style="font-size:11px"'), c, '', 'Open the source code');
+    cards['btn-live-' + mode] = wrap(BW, BH, `<rect x="1" y="1" width="${BW - 2}" height="${BH - 2}" rx="22" fill="${c.high}"/>` + arrow(cx - 8, 33, '#fff') + `<circle class="pulse" cx="${cx - 30}" cy="91" r="4" fill="#fff"/>` + lab(96, 'LIVE', '#fff') + `<text x="${cx}" y="117" class="small" text-anchor="middle" style="font-size:11px;fill:#fff;opacity:.85">OPEN DEMO</text>`, c, '', 'Open the live demo');
+    cards['btn-nolive-' + mode] = wrap(BW, BH, `<rect x="4" y="4" width="${BW - 8}" height="${BH - 8}" rx="19" fill="none" stroke="${c.border}" stroke-width="2" stroke-dasharray="6 6"/>` + lab(83, 'NO DEMO', c.muted, 14) + T(cx, 105, 'SOURCE ONLY', 'small', 'text-anchor="middle" style="font-size:11px"'), c, '', 'No live demo');
   }
 
   /* footer: push progress bar */
@@ -351,8 +361,13 @@ for (const [name, svg] of Object.entries(cards)) await fs.writeFile(path.join(ou
 /* ---------- README ---------- */
 const pic = (n, w = '100%', alt = n + ' card') => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${n}-dark.svg"><img alt="${esc(alt)}" src="profile/cards/${n}-light.svg" width="${w}"></picture>`;
 const badge = (label, color, url) => `<a href="${url}"><img src="https://img.shields.io/badge/${encodeURIComponent(label)}-${color}?style=for-the-badge" alt="${label}"></a>`;
-const table = '| Project | Stack | Links |\n|:--|:--|:--|\n' + cfg.projects.map(p =>
-  `| **${esc(p.name)}** | ${p.tags.map(esc).join(' · ')} | [Repo](https://github.com/${cfg.username}/${p.repo})${p.live ? ` · [Live ↗](${p.live})` : ''} |`).join('\n');
+const pimg = (n, w, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${n}-dark.svg"><img alt="${esc(alt)}" src="profile/cards/${n}-light.svg" width="${w}"></picture>`;
+const projectRows = cfg.projects.map((p, i) => {
+  const repo = `https://github.com/${cfg.username}/${p.repo}`;
+  return `<p align="center"><a href="${p.live || repo}">${pimg('project-' + i, '75%', `${p.name}: ${p.description}`)}</a>` +
+    `<a href="${repo}">${pimg('btn-repo', '11%', 'Source code of ' + p.name)}</a>` +
+    (p.live ? `<a href="${p.live}">${pimg('btn-live', '11%', 'Live demo of ' + p.name)}</a>` : pimg('btn-nolive', '11%', 'No live demo for ' + p.name)) + `</p>`;
+}).join('\n');
 
 const readme = `<!-- Generated by profile/render.mjs. Edit profile/config.json to customize. -->
 
@@ -376,9 +391,9 @@ ${pic('activity', '100%', 'Weekly activity chart')}
 
 ${pic('weekday', '49%', 'Contributions by weekday')} ${pic('consistency', '49%', 'Consistency ring')}
 
-${pic('projects')}
+${pic('projects', '100%', 'Selected projects')}
 
-${table}
+${projectRows}
 
 ${pic('footer')}
 `;
