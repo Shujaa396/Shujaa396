@@ -144,16 +144,13 @@ for (const mode of ['light', 'dark']) {
     const W = 1280, H = 420, nx = 300, ny = 214;
     const R = cfg.roles, N = R.length, per = 3.2, hi = Math.max(1, 100 / N - 6).toFixed(2), end = (100 / N - 1).toFixed(2);
     const extra = `
-.ch{animation:ch .1s step-end both}
-.tc{animation:tc 1s step-end ${(0.5 + cfg.fullName.length * 0.11).toFixed(2)}s infinite}
-@keyframes ch{from{fill-opacity:0}to{fill-opacity:1}}
+.tc{animation:tc 1s step-end .4s infinite}
 @keyframes tc{0%,49%{fill-opacity:1}50%,100%{fill-opacity:0}}
 .role{font-size:24px;font-weight:700;fill:${c.high};animation:role ${(N * per).toFixed(1)}s ease-out infinite backwards}
 @keyframes role{0%{opacity:0;transform:translateY(10px)}6%,${hi}%{opacity:1;transform:none}${end}%,100%{opacity:0;transform:translateY(-8px)}}`;
     let body = T(nx, 132, '$ whoami', 'small', 'style="font-size:17px"');
-    body += `<text x="${nx}" y="${ny}" class="big" xml:space="preserve">` +
-      [...cfg.fullName].map((ch, i) => `<tspan class="ch" style="animation-delay:${(0.5 + i * 0.11).toFixed(2)}s">${ch === ' ' ? '&#160;' : esc(ch)}</tspan>`).join('') +
-      `<tspan class="tc" fill-opacity="0" style="fill:${c.high}">|</tspan></text>`;
+    body += `<text x="${nx}" y="${ny}" class="big">${esc(cfg.fullName)}<tspan class="tc" fill-opacity="0" style="fill:${c.high}">|</tspan></text>`;
+    body += `<rect class="grow acc" x="${nx}" y="${ny + 18}" width="96" height="4" rx="2"/>`;
     body += R.map((r, i) => T(nx, 268, r, 'role', `${i ? 'opacity="0" ' : ''}style="animation-delay:${(i * per).toFixed(1)}s"`)).join('');
     body += `<circle class="pulse acc" cx="${nx + 7}" cy="313" r="6"/>` + T(nx + 26, 318, cfg.location, 'body', 'style="font-size:17px"');
     body += T(nx, 378, 'FULL-STACK  /  WEB  /  PRODUCT ENGINEERING', 'small');
