@@ -9,7 +9,7 @@ on:
       - '.github/workflows/profile-cards.yml'
       - '!profile/cards/**'
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
