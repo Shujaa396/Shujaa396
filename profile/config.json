@@ -29,6 +29,22 @@
   ],
   "projects": [
     {
+      "name": "ReviewGuard AI",
+      "repo": "ReviewGuard-AI",
+      "live": "https://reviewguard-ai-dusky.vercel.app",
+      "description": "Open-source GitHub Action that reviews pull requests with AI and posts a quality score with bug, security and testing findings.",
+      "language": "Python",
+      "tags": ["Python", "GitHub Actions", "OpenAI API"]
+    },
+    {
+      "name": "CodeMap",
+      "repo": "CodeMap",
+      "live": "https://codemap-explorer.vercel.app",
+      "description": "Windows desktop app that analyzes C# code and maps dependencies, with an interactive graph, architecture insights and exportable reports.",
+      "language": "C#",
+      "tags": ["C#", ".NET 10", "WPF", "Roslyn"]
+    },
+    {
       "name": "SiteSense AI",
       "repo": "sitesense-ai",
       "live": "https://sitesense-ai-peach.vercel.app",

@@ -39,7 +39,7 @@ const wrapText = (s, max, lines = 2) => {
   return o;
 };
 const hash7 = s => { let h = 5381; for (const ch of s) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return h.toString(16).padStart(8, '0').slice(0, 7); };
-const LANG = { JavaScript: '#F1E05A', TypeScript: '#3178C6', Python: '#3572A5', Dart: '#00B4AB', HTML: '#E34C26', CSS: '#563D7C' };
+const LANG = { JavaScript: '#F1E05A', TypeScript: '#3178C6', Python: '#3572A5', Dart: '#00B4AB', HTML: '#E34C26', CSS: '#563D7C', 'C#': '#178600' };
 
 const mono = pts => {
   const n = pts.length, dx = [], m = [];
