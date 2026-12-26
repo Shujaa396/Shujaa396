@@ -89,6 +89,9 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',mo
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 28s linear infinite}
 .sheen{animation:sheen 10s ease-in-out infinite}
+.orb{animation:drift 18s ease-in-out infinite alternate}
+.o2{animation-duration:23s;animation-direction:alternate-reverse}
+.o3{animation-duration:29s}
 @keyframes pop{0%,100%{opacity:.18;transform:scale(.6)}40%,60%{opacity:1;transform:scale(1)}}
 @keyframes cell{0%,100%{opacity:.28}35%,65%{opacity:1}}
 @keyframes growy{0%{transform:scaleY(0)}16%,84%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
@@ -106,17 +109,33 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',mo
 @keyframes pulse{0%,100%{opacity:.35;transform:scale(.75)}50%{opacity:1;transform:scale(1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sheen{0%,58%{transform:translateX(0)}100%{transform:translateX(${w + 400}px)}}
+@keyframes drift{from{transform:translate(-30px,-12px)}to{transform:translate(34px,16px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.sheen{display:none}}
 ${extra}</style>`;
 
-const wrap = (w, h, body, c, extra = '', alt = '') =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(alt)}">` +
-  css(c, w, extra) +
-  `<defs><clipPath id="cl"><rect width="${w}" height="${h}" rx="22"/></clipPath><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="${c.high}" stop-opacity="0"/><stop offset=".5" stop-color="${c.high}" stop-opacity=".12"/><stop offset="1" stop-color="${c.high}" stop-opacity="0"/></linearGradient></defs>` +
-  `<rect class="bg" width="${w}" height="${h}" rx="22"/>` +
-  `<g clip-path="url(#cl)"><rect class="sheen" x="-320" y="0" width="260" height="${h}" fill="url(#sh)"/></g>` +
-  body +
-  `<rect class="bd" x="1" y="1" width="${w - 2}" height="${h - 2}" rx="22"/></svg>`;
+const seedOf = t => { let h = 2166136261; for (const ch of String(t)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h; };
+const wrap = (w, h, body, c, extra = '', alt = '') => {
+  const sd = seedOf(alt || w + 'x' + h), rnd = k => ((sd >>> ((k * 5) % 24)) & 255) / 255, m = Math.min(w, h);
+  const orb = k => `<circle class="orb o${k}" cx="${(w * (0.12 + 0.76 * rnd(k))).toFixed(0)}" cy="${(h * (0.15 + 0.7 * rnd(k + 3))).toFixed(0)}" r="${(m * (0.55 + 0.35 * rnd(k + 6)) + 60).toFixed(0)}" fill="url(#go${k})"/>`;
+  const glow = (id, col, o) => `<radialGradient id="${id}"><stop offset="0" stop-color="${col}" stop-opacity="${o}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`;
+  const pw = w - 16, ph = h - 16;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(alt)}">` +
+    css(c, w, extra) +
+    `<defs><clipPath id="cl"><rect width="${w}" height="${h}" rx="22"/></clipPath>` +
+    `<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="${c.high}" stop-opacity="0"/><stop offset=".5" stop-color="${c.high}" stop-opacity=".12"/><stop offset="1" stop-color="${c.high}" stop-opacity="0"/></linearGradient>` +
+    `<linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.g1}"/><stop offset="1" stop-color="${c.g2}"/></linearGradient>` +
+    glow('go1', c.high, 0.6) + glow('go2', c.o3, 0.55) + glow('go3', c.mid, 0.5) +
+    `<linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="${c.hiO}"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="${(c.hiO * 0.5).toFixed(2)}"/></linearGradient>` +
+    `<linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="${(c.hiO * 0.4).toFixed(2)}"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` +
+    `<rect width="${w}" height="${h}" rx="22" fill="url(#bgg)"/>` +
+    `<g clip-path="url(#cl)">${orb(1)}${orb(2)}${orb(3)}</g>` +
+    `<rect x="8" y="8" width="${pw}" height="${ph}" rx="16" fill="#fff" fill-opacity="${c.paneO}"/>` +
+    `<rect x="8" y="8" width="${pw}" height="${ph}" rx="16" fill="url(#gh)"/>` +
+    `<rect x="8.75" y="8.75" width="${pw - 1.5}" height="${ph - 1.5}" rx="15.5" fill="none" stroke="url(#gb)" stroke-width="1.5"/>` +
+    `<g clip-path="url(#cl)"><rect class="sheen" x="-320" y="0" width="260" height="${h}" fill="url(#sh)"/></g>` +
+    body +
+    `<rect class="bd" x="1" y="1" width="${w - 2}" height="${h - 2}" rx="22"/></svg>`;
+};
 
 const title = (x, s, c) => `<rect class="pulse acc" x="${x}" y="35" width="14" height="14"/>` + T(x + 28, 50, s, 'title');
 const shade = (n, c) => n === 0 ? c.empty : n < 3 ? c.low : n < 7 ? c.mid : n < 15 ? c.high : c.max;
@@ -137,6 +156,7 @@ const activeDays = calDays.filter(x => x.contributionCount > 0).length;
 const bestDay = calDays.reduce((a, b) => b.contributionCount > a.contributionCount ? b : a, calDays[0]);
 for (const mode of ['light', 'dark']) {
   const c = cfg.colors[mode];
+  Object.assign(c, mode === 'light' ? { g1: '#FFF7F2', g2: '#FDE2D9', o3: '#FFB26B', paneO: 0.5, hiO: 0.95 } : { g1: '#1D0D10', g2: '#0A0405', o3: '#FF6A3D', paneO: 0.07, hiO: 0.38 });
   const langColors = [c.max, c.high, c.mid, c.low, c.muted, c.border];
 
   /* header: avatar, typed name, rotating roles, wave grid */
@@ -209,10 +229,7 @@ for (const mode of ['light', 'dark']) {
     const r1 = build(items.slice(0, half), 92, 0), r2 = build(items.slice(half), 168, 1);
     const extra = `.m1{animation:m1 ${Math.max(24, r1.set / 55).toFixed(0)}s linear infinite}.m2{animation:m2 ${Math.max(24, r2.set / 55).toFixed(0)}s linear infinite}
 @keyframes m1{to{transform:translateX(-${r1.set}px)}}@keyframes m2{from{transform:translateX(-${r2.set}px)}to{transform:translateX(0)}}`;
-    let body = title(40, 'TOOLCHAIN / STACK', c) + `<g class="m1">${r1.g}</g><g class="m2">${r2.g}</g>`;
-    body += `<defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="${c.bg}"/><stop offset="1" stop-color="${c.bg}" stop-opacity="0"/></linearGradient>` +
-      `<linearGradient id="fr" x1="1" x2="0"><stop offset="0" stop-color="${c.bg}"/><stop offset="1" stop-color="${c.bg}" stop-opacity="0"/></linearGradient></defs>` +
-      `<rect x="2" y="80" width="120" height="150" fill="url(#fl)"/><rect x="${W - 122}" y="80" width="120" height="150" fill="url(#fr)"/>`;
+    let body = title(40, 'TOOLCHAIN / STACK', c) + `<defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="mk"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#mg)"/></mask></defs><g mask="url(#mk)"><g class="m1">${r1.g}</g><g class="m2">${r2.g}</g></g>`;
     cards['stack-' + mode] = wrap(W, H, body, c, extra, 'Tech stack: ' + items.join(', '));
   }
 
@@ -305,7 +322,7 @@ for (const mode of ['light', 'dark']) {
     vals.forEach((v, i) => {
       const x = 42 + i * 80, h = Math.max(4, Math.round(v / mx * 180)), y = 300 - h, hot = i === best;
       body += `<rect class="growy" style="animation-delay:${i * 140}ms" x="${x}" y="${y}" width="56" height="${h}" rx="10" fill="${hot ? c.high : c.mid}"/>` +
-        T(x + 28, y - 10, String(v), 'small', `text-anchor="middle" style="font-size:14px;font-weight:800;fill:${hot ? c.high : c.muted}"`) +
+        T(x + 28, y - 10, String(v), 'small', `text-anchor="middle" style="font-size:14px;font-weight:800;fill:${hot ? c.max : c.muted}"`) +
         T(x + 28, 332, names[i], 'small', 'text-anchor="middle"');
     });
     body += sampleTag(598, 50);
@@ -444,6 +461,27 @@ for (const mode of ['light', 'dark']) {
     cards['fish-' + mode] = wrap(W, H, body, c, '', `A fish eats the ${eaten} empty days and spares the ${spared} days with contributions`);
   }
 
+  /* glass navigation pills and collapsible section bars */
+  {
+    const NW = 190, NH = 64, ic = c.high;
+    const ico = {
+      about: `<circle cx="12" cy="9" r="5"/><path d="M3,26 Q3,16 12,16 Q21,16 21,26 Z"/>`,
+      stack: `<rect x="2" y="3" width="20" height="6" rx="2"/><rect x="5" y="12" width="20" height="6" rx="2"/><rect x="2" y="21" width="20" height="6" rx="2"/>`,
+      stats: `<rect x="2" y="16" width="6" height="11" rx="2"/><rect x="11" y="8" width="6" height="19" rx="2"/><rect x="20" y="2" width="6" height="25" rx="2"/>`,
+      play: `<polygon points="5,2 25,14 5,26"/>`,
+      projects: `<rect x="2" y="2" width="11" height="11" rx="3"/><rect x="15" y="2" width="11" height="11" rx="3"/><rect x="2" y="15" width="11" height="11" rx="3"/><rect x="15" y="15" width="11" height="11" rx="3"/>`,
+      contact: `<rect x="2" y="5" width="24" height="17" rx="3"/><path d="M3,7 L14,16 L25,7" fill="none" stroke="${c.g1}" stroke-width="2.5"/>`
+    };
+    [['about', 'ABOUT'], ['stack', 'STACK'], ['stats', 'STATS'], ['play', 'PLAYGROUND'], ['projects', 'PROJECTS'], ['contact', 'CONTACT']].forEach(([k, label]) => {
+      cards['nav-' + k + '-' + mode] = wrap(NW, NH, `<g transform="translate(24,18)" fill="${ic}">${ico[k]}</g>` + `<text x="66" y="38" class="pill" style="font-size:14px;letter-spacing:2px" fill="${c.text}">${label}</text>`, c, '', 'Jump to ' + label);
+    });
+    [['stack', 'STACK', 'The tools I build with'], ['stats', 'STATS', 'Contributions, streaks and activity'], ['play', 'PLAYGROUND', 'A city and a fish, both made from my contribution data']].forEach(([k, label, sub]) => {
+      const body = `<rect class="pulse acc" x="40" y="26" width="14" height="14"/>` + T(68, 40, label, 'title') + T(68, 62, sub, 'small') +
+        T(1196, 46, 'TAP TO OPEN / CLOSE', 'small', 'text-anchor="end"') + `<g class="bob"><path d="M1212,40 L1224,52 L1236,40" fill="none" stroke="${c.high}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+      cards['sec-' + k + '-' + mode] = wrap(1280, 80, body, c, '', label + ' section: tap to collapse or expand');
+    });
+  }
+
   /* footer: push progress bar */
   {
     const extra = `.fb{animation:fb 8s linear infinite backwards}.fm{animation:fm 8s linear infinite backwards}
@@ -471,37 +509,42 @@ const projectRows = cfg.projects.map((p, i) => {
 
 const panelLinks = [['repos', `https://github.com/${cfg.username}?tab=repositories`, 'Public repositories'], ['stars', `https://github.com/${cfg.username}?tab=repositories&sort=stargazers`, 'Stars earned'], ['prs', `https://github.com/search?q=author%3A${cfg.username}&type=pullrequests`, 'Pull requests'], ['followers', `https://github.com/${cfg.username}?tab=followers`, 'Followers']];
 const panelRow = `<p align="center">` + panelLinks.map(([n, u, a]) => `<a href="${u}">${pimg('panel-' + n, '24%', a)}</a>`).join('') + `</p>`;
+const badgeRow = `${badge('Portfolio', 'E1141A', cfg.portfolio)} ${badge('GitHub', '1E0B0C', cfg.github)} ${badge('LinkedIn', '9A0B10', cfg.linkedin)} ${badge('Email', '7A5E5A', 'mailto:' + cfg.email)}`;
+const navRow = `<p align="center">` + [['about', 'About'], ['stack', 'Stack'], ['stats', 'Stats'], ['play', 'Playground'], ['projects', 'Projects'], ['contact', 'Contact']].map(([k, l]) => `<a href="#${k}">${pimg('nav-' + k, '15%', 'Jump to ' + l)}</a>`).join('') + `</p>`;
+const sec = (k, summaryImg, inner) => `<a name="${k}"></a>\n<details open>\n<summary>${summaryImg}</summary>\n\n${inner}\n\n</details>`;
 const readme = `<!-- Generated by profile/render.mjs. Edit profile/config.json to customize. -->
 
 <div align="center">
 
 ${pic('header', '100%', `${cfg.fullName}, ${cfg.role}`)}
 
-${badge('Portfolio', 'E1141A', cfg.portfolio)} ${badge('GitHub', '1E0B0C', cfg.github)} ${badge('LinkedIn', '9A0B10', cfg.linkedin)} ${badge('Email', '7A5E5A', 'mailto:' + cfg.email)}
+${badgeRow}
 
 </div>
 
 ${panelRow}
 
+${navRow}
+
+<a name="about"></a>
+
 ${pic('about', '100%', 'About me')}
 
-${pic('stack', '100%', 'Tech stack: ' + cfg.stack.join(', '))}
+${sec('stack', pimg('sec-stack', '100%', 'Stack section: tap to collapse or expand'), pic('stack', '100%', 'Tech stack: ' + cfg.stack.join(', ')))}
 
-${pic('stats', '49%')} ${pic('languages', '49%')}
+${sec('stats', pimg('sec-stats', '100%', 'Stats section: tap to collapse or expand'), `${pic('stats', '49%')} ${pic('languages', '49%')}\n\n${pic('streak')}\n\n${pic('activity', '100%', 'Weekly activity chart')}\n\n${pic('weekday', '49%', 'Contributions by weekday')} ${pic('consistency', '49%', 'Consistency ring')}`)}
 
-${pic('streak')}
+${sec('play', pimg('sec-play', '100%', 'Playground section: tap to collapse or expand'), `${pic('city', '100%', 'Contribution city')}\n\n${pic('fish', '100%', 'The empty-day fish')}`)}
 
-${pic('activity', '100%', 'Weekly activity chart')}
+${sec('projects', pimg('projects', '100%', 'Selected projects: tap to collapse or expand'), projectRows)}
 
-${pic('weekday', '49%', 'Contributions by weekday')} ${pic('consistency', '49%', 'Consistency ring')}
+<a name="contact"></a>
 
-${pic('city', '100%', 'Contribution city')}
+<div align="center">
 
-${pic('fish', '100%', 'The empty-day fish')}
+${badgeRow}
 
-${pic('projects', '100%', 'Selected projects')}
-
-${projectRows}
+</div>
 
 ${pic('footer')}
 `;
