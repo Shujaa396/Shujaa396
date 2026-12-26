@@ -4,7 +4,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img alt="Syed Shujaa Hussain, Full-stack developer building modern web products" src="profile/cards/header-light.svg" width="100%"></picture>
 
-<a href="https://shujaa-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-E1141A?style=for-the-badge" alt="Portfolio"></a> <a href="https://github.com/Shujaa396"><img src="https://img.shields.io/badge/GitHub-1E0B0C?style=for-the-badge" alt="GitHub"></a> <a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289"><img src="https://img.shields.io/badge/LinkedIn-9A0B10?style=for-the-badge" alt="LinkedIn"></a> <a href="mailto:web.shujaa10@gmail.com"><img src="https://img.shields.io/badge/Email-7A5E5A?style=for-the-badge" alt="Email"></a>
+<a href="https://shujaa-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-E1141A?style=for-the-badge" alt="Portfolio"></a> <a href="https://github.com/Shujaa396"><img src="https://img.shields.io/badge/GitHub-1E0B0C?style=for-the-badge" alt="GitHub"></a> <a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289"><img src="https://img.shields.io/badge/LinkedIn-9A0B10?style=for-the-badge" alt="LinkedIn"></a> <a href="https://scholar.google.com/citations?user=eMIbTeUAAAAJ"><img src="https://img.shields.io/badge/Scholar-C2570C?style=for-the-badge" alt="Scholar"></a> <a href="mailto:web.shujaa10@gmail.com"><img src="https://img.shields.io/badge/Email-7A5E5A?style=for-the-badge" alt="Email"></a>
 
 </div>
 
@@ -67,7 +67,7 @@
 
 <div align="center">
 
-<a href="https://shujaa-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-E1141A?style=for-the-badge" alt="Portfolio"></a> <a href="https://github.com/Shujaa396"><img src="https://img.shields.io/badge/GitHub-1E0B0C?style=for-the-badge" alt="GitHub"></a> <a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289"><img src="https://img.shields.io/badge/LinkedIn-9A0B10?style=for-the-badge" alt="LinkedIn"></a> <a href="mailto:web.shujaa10@gmail.com"><img src="https://img.shields.io/badge/Email-7A5E5A?style=for-the-badge" alt="Email"></a>
+<a href="https://shujaa-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-E1141A?style=for-the-badge" alt="Portfolio"></a> <a href="https://github.com/Shujaa396"><img src="https://img.shields.io/badge/GitHub-1E0B0C?style=for-the-badge" alt="GitHub"></a> <a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289"><img src="https://img.shields.io/badge/LinkedIn-9A0B10?style=for-the-badge" alt="LinkedIn"></a> <a href="https://scholar.google.com/citations?user=eMIbTeUAAAAJ"><img src="https://img.shields.io/badge/Scholar-C2570C?style=for-the-badge" alt="Scholar"></a> <a href="mailto:web.shujaa10@gmail.com"><img src="https://img.shields.io/badge/Email-7A5E5A?style=for-the-badge" alt="Email"></a>
 
 </div>
 
