@@ -10,9 +10,23 @@
 
 <p align="center"><a href="https://github.com/Shujaa396?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/panel-repos-dark.svg"><img alt="Public repositories" src="profile/cards/panel-repos-light.svg" width="24%"></picture></a><a href="https://github.com/Shujaa396?tab=repositories&sort=stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/panel-stars-dark.svg"><img alt="Stars earned" src="profile/cards/panel-stars-light.svg" width="24%"></picture></a><a href="https://github.com/search?q=author%3AShujaa396&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/panel-prs-dark.svg"><img alt="Pull requests" src="profile/cards/panel-prs-light.svg" width="24%"></picture></a><a href="https://github.com/Shujaa396?tab=followers"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/panel-followers-dark.svg"><img alt="Followers" src="profile/cards/panel-followers-light.svg" width="24%"></picture></a></p>
 
+<p align="center"><a href="#about"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/nav-about-dark.svg"><img alt="Jump to About" src="profile/cards/nav-about-light.svg" width="15%"></picture></a><a href="#stack"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/nav-stack-dark.svg"><img alt="Jump to Stack" src="profile/cards/nav-stack-light.svg" width="15%"></picture></a><a href="#stats"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/nav-stats-dark.svg"><img alt="Jump to Stats" src="profile/cards/nav-stats-light.svg" width="15%"></picture></a><a href="#play"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/nav-play-dark.svg"><img alt="Jump to Playground" src="profile/cards/nav-play-light.svg" width="15%"></picture></a><a href="#projects"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/nav-projects-dark.svg"><img alt="Jump to Projects" src="profile/cards/nav-projects-light.svg" width="15%"></picture></a><a href="#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/nav-contact-dark.svg"><img alt="Jump to Contact" src="profile/cards/nav-contact-light.svg" width="15%"></picture></a></p>
+
+<a name="about"></a>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img alt="About me" src="profile/cards/about-light.svg" width="100%"></picture>
 
+<a name="stack"></a>
+<details open>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/sec-stack-dark.svg"><img alt="Stack section: tap to collapse or expand" src="profile/cards/sec-stack-light.svg" width="100%"></picture></summary>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img alt="Tech stack: HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vite, Node.js, Express, Python, FastAPI, Flutter, C++, Java, Firebase, Supabase, MongoDB, PostgreSQL, SQL, REST APIs, Tailwind CSS, Git, GitHub, Vercel, Figma" src="profile/cards/stack-light.svg" width="100%"></picture>
+
+</details>
+
+<a name="stats"></a>
+<details open>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/sec-stats-dark.svg"><img alt="Stats section: tap to collapse or expand" src="profile/cards/sec-stats-light.svg" width="100%"></picture></summary>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img alt="stats card" src="profile/cards/stats-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img alt="languages card" src="profile/cards/languages-light.svg" width="49%"></picture>
 
@@ -22,11 +36,21 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekday-dark.svg"><img alt="Contributions by weekday" src="profile/cards/weekday-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/consistency-dark.svg"><img alt="Consistency ring" src="profile/cards/consistency-light.svg" width="49%"></picture>
 
+</details>
+
+<a name="play"></a>
+<details open>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/sec-play-dark.svg"><img alt="Playground section: tap to collapse or expand" src="profile/cards/sec-play-light.svg" width="100%"></picture></summary>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg"><img alt="Contribution city" src="profile/cards/city-light.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/fish-dark.svg"><img alt="The empty-day fish" src="profile/cards/fish-light.svg" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img alt="Selected projects" src="profile/cards/projects-light.svg" width="100%"></picture>
+</details>
+
+<a name="projects"></a>
+<details open>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img alt="Selected projects: tap to collapse or expand" src="profile/cards/projects-light.svg" width="100%"></picture></summary>
 
 <p align="center"><a href="https://reviewguard-ai-dusky.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg"><img alt="ReviewGuard AI: Open-source GitHub Action that reviews pull requests with AI and posts a quality score with bug, security and testing findings." src="profile/cards/project-0-light.svg" width="75%"></picture></a><a href="https://github.com/Shujaa396/ReviewGuard-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/btn-repo-dark.svg"><img alt="Source code of ReviewGuard AI" src="profile/cards/btn-repo-light.svg" width="11%"></picture></a><a href="https://reviewguard-ai-dusky.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/btn-live-dark.svg"><img alt="Live demo of ReviewGuard AI" src="profile/cards/btn-live-light.svg" width="11%"></picture></a></p>
 <p align="center"><a href="https://codemap-explorer.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img alt="CodeMap: Windows desktop app that analyzes C# code and maps dependencies, with an interactive graph, architecture insights and exportable reports." src="profile/cards/project-1-light.svg" width="75%"></picture></a><a href="https://github.com/Shujaa396/CodeMap"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/btn-repo-dark.svg"><img alt="Source code of CodeMap" src="profile/cards/btn-repo-light.svg" width="11%"></picture></a><a href="https://codemap-explorer.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/btn-live-dark.svg"><img alt="Live demo of CodeMap" src="profile/cards/btn-live-light.svg" width="11%"></picture></a></p>
@@ -36,5 +60,15 @@
 <p align="center"><a href="https://shujaa-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-dark.svg"><img alt="Shujaa Portfolio: Responsive React portfolio with project demos, services, visitor reviews and a server-backed contact form." src="profile/cards/project-5-light.svg" width="75%"></picture></a><a href="https://github.com/Shujaa396/shujaa-portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/btn-repo-dark.svg"><img alt="Source code of Shujaa Portfolio" src="profile/cards/btn-repo-light.svg" width="11%"></picture></a><a href="https://shujaa-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/btn-live-dark.svg"><img alt="Live demo of Shujaa Portfolio" src="profile/cards/btn-live-light.svg" width="11%"></picture></a></p>
 <p align="center"><a href="https://doomsday-mcu-archives.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-dark.svg"><img alt="DOOMSDAY: MCU Archives: Unofficial fan-made Marvel Cinematic Universe reference site built with React and Vite." src="profile/cards/project-6-light.svg" width="75%"></picture></a><a href="https://github.com/Shujaa396/doomsday-mcu-archives"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/btn-repo-dark.svg"><img alt="Source code of DOOMSDAY: MCU Archives" src="profile/cards/btn-repo-light.svg" width="11%"></picture></a><a href="https://doomsday-mcu-archives.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/btn-live-dark.svg"><img alt="Live demo of DOOMSDAY: MCU Archives" src="profile/cards/btn-live-light.svg" width="11%"></picture></a></p>
 <p align="center"><a href="https://github.com/Shujaa396/BatteryGuard"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-7-dark.svg"><img alt="BatteryGuard: Phone battery monitor mobile application built with Flutter." src="profile/cards/project-7-light.svg" width="75%"></picture></a><a href="https://github.com/Shujaa396/BatteryGuard"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/btn-repo-dark.svg"><img alt="Source code of BatteryGuard" src="profile/cards/btn-repo-light.svg" width="11%"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/btn-nolive-dark.svg"><img alt="No live demo for BatteryGuard" src="profile/cards/btn-nolive-light.svg" width="11%"></picture></p>
+
+</details>
+
+<a name="contact"></a>
+
+<div align="center">
+
+<a href="https://shujaa-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-E1141A?style=for-the-badge" alt="Portfolio"></a> <a href="https://github.com/Shujaa396"><img src="https://img.shields.io/badge/GitHub-1E0B0C?style=for-the-badge" alt="GitHub"></a> <a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289"><img src="https://img.shields.io/badge/LinkedIn-9A0B10?style=for-the-badge" alt="LinkedIn"></a> <a href="mailto:web.shujaa10@gmail.com"><img src="https://img.shields.io/badge/Email-7A5E5A?style=for-the-badge" alt="Email"></a>
+
+</div>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img alt="footer card" src="profile/cards/footer-light.svg" width="100%"></picture>
